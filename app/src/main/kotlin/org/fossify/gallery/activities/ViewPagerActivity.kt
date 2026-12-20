@@ -407,8 +407,10 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
     }
 
     private fun openEditorForCurrent() {
+        // mPath isn't updated on swipes; the reload afterwards finds the photo by it.
+        mPath = getCurrentPath()
         mEditorLaunched = true
-        openEditor(getCurrentPath())
+        openEditor(mPath)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
