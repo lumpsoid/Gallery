@@ -99,7 +99,6 @@
     <string name="flip_horizontally">Irauli horizontalki</string>
     <string name="flip_vertically">Irauli bertikalki</string>
     <string name="free_aspect_ratio">Askea</string>
-    <string name="other_aspect_ratio">Bestelakoa</string>
     <string name="set_as_wallpaper">Ezarri horma-paper gisa</string>
     <string name="set_as_wallpaper_failed">Horma-paper gisa ezartzeak huts egin du</string>
     <string name="set_as_wallpaper_with">Ezarri horma-paper gis honekin:</string>

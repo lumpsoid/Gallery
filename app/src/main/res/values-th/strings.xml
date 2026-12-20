@@ -104,7 +104,6 @@
     <string name="flip_horizontally">พลิกแนวนอน</string>
     <string name="flip_vertically">พลิกแนวตั้ง</string>
     <string name="free_aspect_ratio">อิสระ</string>
-    <string name="other_aspect_ratio">อื่น ๆ</string>
     <string name="wallpaper">วอลเปเปอร์</string>
     <string name="set_as_wallpaper">ตั้งเป็นวอลเปเปอร์</string>
     <string name="set_as_wallpaper_failed">ตั้งเป็นวอลเปเปอร์ล้มเหลว</string>

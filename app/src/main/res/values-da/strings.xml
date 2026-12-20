@@ -95,7 +95,6 @@
     <string name="flip_horizontally">Spejlvend vandret</string>
     <string name="flip_vertically">Spejlvend lodret</string>
     <string name="free_aspect_ratio">Fri</string>
-    <string name="other_aspect_ratio">Andet</string>
     <string name="set_as_wallpaper">Indstil som baggrund</string>
     <string name="set_as_wallpaper_failed">Indstilling som baggrund mislykkedes</string>
     <string name="set_as_wallpaper_with">Indstil som baggrund med:</string>

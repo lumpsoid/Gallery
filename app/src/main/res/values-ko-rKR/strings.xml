@@ -64,7 +64,6 @@
     <string name="flip_horizontally">가로 뒤집기</string>
     <string name="flip_vertically">세로 뒤집기</string>
     <string name="free_aspect_ratio">자유</string>
-    <string name="other_aspect_ratio">기타</string>
     <string name="set_as_wallpaper">배경화면으로 설정</string>
     <string name="set_as_wallpaper_failed">배경화면 설정 실패</string>
     <string name="set_as_wallpaper_with">배경화면으로 설정하기:</string>

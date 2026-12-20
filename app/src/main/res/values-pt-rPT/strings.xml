@@ -92,7 +92,6 @@
     <string name="basic_editor">Editor básico</string>
     <string name="advanced_editor">Editor avançado</string>
     <string name="edit_image_with">Editar imagem com:</string>
-    <string name="other_aspect_ratio">Outra</string>
     <string name="setting_wallpaper">A definir como fundo de ecrã…</string>
     <string name="wallpaper_set_successfully">Fundo definido com sucesso</string>
     <string name="lock_screen">Ecrã de bloqueio</string>

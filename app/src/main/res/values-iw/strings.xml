@@ -79,7 +79,6 @@
     <string name="flip_horizontally">היפוך אופקי</string>
     <string name="flip_vertically">היפוך אנכי</string>
     <string name="free_aspect_ratio">חופשי</string>
-    <string name="other_aspect_ratio">אחר</string>
     <string name="set_as_wallpaper">הגדרה כתמונת רקע</string>
     <string name="set_as_wallpaper_failed">נכשלה ההגדרה כתמונת רקע</string>
     <string name="set_as_wallpaper_with">הגדרה כתמונת רקע באמצעות:</string>

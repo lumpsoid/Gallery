@@ -99,7 +99,6 @@
     <string name="flip_horizontally">Retourner horizontalement</string>
     <string name="flip_vertically">Retourner verticalement</string>
     <string name="free_aspect_ratio">Libre</string>
-    <string name="other_aspect_ratio">Autre</string>
     <string name="wallpaper">Fond d\'écran</string>
     <string name="set_as_wallpaper">Définir comme fond d\'écran</string>
     <string name="set_as_wallpaper_failed">Échec de la définition en tant que fond d\'écran</string>

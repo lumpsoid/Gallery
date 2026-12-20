@@ -105,7 +105,6 @@
     <string name="flip_horizontally">Odbij w poziomie</string>
     <string name="flip_vertically">Odbij w pionie</string>
     <string name="free_aspect_ratio">Dowolne</string>
-    <string name="other_aspect_ratio">Inne</string>
     <string name="wallpaper">Tapeta</string>
     <string name="set_as_wallpaper">Ustaw jako tapetę</string>
     <string name="set_as_wallpaper_failed">Ustawienie jako tapety nie powiodło się</string>

@@ -116,8 +116,8 @@
     <string name="flip">Flip</string>
     <string name="flip_horizontally">Flip horizontally</string>
     <string name="flip_vertically">Flip vertically</string>
-    <string name="free_aspect_ratio">Free</string>                  <!-- available as an option: 1:1, 4:3, 16:9, free -->
-    <string name="other_aspect_ratio">Other</string>                <!-- available as an option: 1:1, 4:3, 16:9, free, other -->
+    <string name="free_aspect_ratio">Free</string>                  <!-- available as an option: free, 1:1, 4:3, 3:2, 16:9 -->
+    <string name="swap_crop_orientation">Swap portrait and landscape</string>
 
     <!-- Set wallpaper -->
     <string name="wallpaper">Wallpaper</string>

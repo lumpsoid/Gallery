@@ -99,7 +99,6 @@
     <string name="flip_horizontally">Tükrözés vízszintesen</string>
     <string name="flip_vertically">Tükrözés függőlegesen</string>
     <string name="free_aspect_ratio">Szabad</string>
-    <string name="other_aspect_ratio">Egyéb</string>
     <string name="set_as_wallpaper">Beállítás háttérképként</string>
     <string name="set_as_wallpaper_failed">A háttérképként beállítás sikertelen</string>
     <string name="set_as_wallpaper_with">Beállítás háttérképként ezzel:</string>

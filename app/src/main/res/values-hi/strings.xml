@@ -37,7 +37,6 @@
     <string name="resize_factor_info">दिए गए प्रतिशत पर छवियों का आकार बदलें, मान 10 और 90 के भीतर होना चाहिए।</string>
     <string name="rotate">घुमाएँ</string>
     <string name="error_saving_file">स्रोत फाइल को अधिलेखित नहीं किया जा सका</string>
-    <string name="other_aspect_ratio">अन्य</string>
     <string name="wallpaper">वॉलपेपर</string>
     <string name="basic_editor">बुनियादी संपादक</string>
     <string name="rotate_right">दाएं घुमाएं</string>

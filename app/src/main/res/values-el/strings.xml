@@ -99,7 +99,6 @@
     <string name="flip_horizontally">Οριζόντια περιστροφή</string>
     <string name="flip_vertically">Κατακόρυφη περιστροφή</string>
     <string name="free_aspect_ratio">Προσαρμογή</string>
-    <string name="other_aspect_ratio">Άλλο</string>
     <string name="set_as_wallpaper">Εφαρμογή ως ταπετσαρία</string>
     <string name="set_as_wallpaper_failed">Η εφαρμογή ως ταπετσαρία απέτυχε</string>
     <string name="set_as_wallpaper_with">Εφαρμογή ως ταπετσαρία με:</string>

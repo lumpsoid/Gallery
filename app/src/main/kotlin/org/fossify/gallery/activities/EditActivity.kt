@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.provider.MediaStore
+import android.view.View
 import android.view.ViewGroup
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.graphics.scale
@@ -63,7 +64,6 @@ import org.fossify.gallery.BuildConfig
 import org.fossify.gallery.R
 import org.fossify.gallery.adapters.FiltersAdapter
 import org.fossify.gallery.databinding.ActivityEditBinding
-import org.fossify.gallery.dialogs.OtherAspectRatioDialog
 import org.fossify.gallery.dialogs.ResizeDialog
 import org.fossify.gallery.dialogs.SaveAsDialog
 import org.fossify.gallery.extensions.backupBeforeOverwrite
@@ -82,8 +82,8 @@ import org.fossify.gallery.extensions.writeExif
 import org.fossify.gallery.helpers.ASPECT_RATIO_FOUR_THREE
 import org.fossify.gallery.helpers.ASPECT_RATIO_FREE
 import org.fossify.gallery.helpers.ASPECT_RATIO_ONE_ONE
-import org.fossify.gallery.helpers.ASPECT_RATIO_OTHER
 import org.fossify.gallery.helpers.ASPECT_RATIO_SIXTEEN_NINE
+import org.fossify.gallery.helpers.ASPECT_RATIO_THREE_TWO
 import org.fossify.gallery.helpers.ColorModeHelper
 import org.fossify.gallery.helpers.EditUndo
 import org.fossify.gallery.helpers.FilterThumbnailsManager
@@ -113,6 +113,8 @@ class EditActivity : BaseCropActivity() {
         private const val PRIMARY_ACTION_CROP_ROTATE = 2
         private const val PRIMARY_ACTION_DRAW = 3
 
+        private const val DISABLED_ALPHA = 0.4f
+
         private const val CROP_ROTATE_NONE = 0
         private const val CROP_ROTATE_ASPECT_RATIO = 1
     }
@@ -122,11 +124,14 @@ class EditActivity : BaseCropActivity() {
     private var resizeWidth = 0
     private var resizeHeight = 0
     private var drawColor = 0
-    private var lastOtherAspectRatio: Pair<Float, Float>? = null
     private var currPrimaryAction = PRIMARY_ACTION_NONE
     private var currCropRotateAction = CROP_ROTATE_ASPECT_RATIO
     private var currAspectRatio = ASPECT_RATIO_FREE
+
+    // Whether a fixed ratio is applied as portrait (3:4) rather than landscape (4:3).
+    private var isCropFramePortrait = false
     private var isCropIntent = false
+    private var isAspectRatioLocked = false
     private var isEditingWithThirdParty = false
     private var isSharingBitmap = false
     private var wasDrawCanvasPositioned = false
@@ -327,9 +332,10 @@ class EditActivity : BaseCropActivity() {
             guidelines = CropImageView.Guidelines.ON
 
             if (isCropIntent && shouldCropSquare()) {
-                currAspectRatio = ASPECT_RATIO_ONE_ONE
-                setFixedAspectRatio(true)
-                binding.bottomEditorCropRotateActions.bottomAspectRatio.beGone()
+                updateAspectRatio(ASPECT_RATIO_ONE_ONE)
+                // The calling app needs a square, so the other ratios stay in place, dimmed.
+                isAspectRatioLocked = true
+                updateAspectRatioButtons()
             }
         }
     }
@@ -350,6 +356,11 @@ class EditActivity : BaseCropActivity() {
                 rightMargin = gestures.right + clearance
             }
         }
+    }
+
+    private fun onCropImageLoaded() {
+        matchCropFrameOrientationToPhoto()
+        updateAspectRatio(currAspectRatio)
     }
 
     private fun loadDrawCanvas() {
@@ -625,6 +636,12 @@ class EditActivity : BaseCropActivity() {
     }
 
     private fun setupCropRotateActionButtons() {
+        binding.cropImageView.setOnSetImageUriCompleteListener { _, _, error ->
+            if (error == null) {
+                onCropImageLoaded()
+            }
+        }
+
         binding.bottomEditorCropRotateActions.bottomRotate.setOnClickListener {
             binding.cropImageView.rotateImage(90)
         }
@@ -679,16 +696,19 @@ class EditActivity : BaseCropActivity() {
             updateAspectRatio(ASPECT_RATIO_FOUR_THREE)
         }
 
+        binding.bottomAspectRatios.bottomAspectRatioThreeTwo.setOnClickListener {
+            updateAspectRatio(ASPECT_RATIO_THREE_TWO)
+        }
+
         binding.bottomAspectRatios.bottomAspectRatioSixteenNine.setOnClickListener {
             updateAspectRatio(ASPECT_RATIO_SIXTEEN_NINE)
         }
 
-        binding.bottomAspectRatios.bottomAspectRatioOther.setOnClickListener {
-            OtherAspectRatioDialog(this, lastOtherAspectRatio) {
-                lastOtherAspectRatio = it
-                updateAspectRatio(ASPECT_RATIO_OTHER)
-            }
+        binding.bottomAspectRatios.bottomAspectRatioSwap.setOnClickListener {
+            isCropFramePortrait = !isCropFramePortrait
+            updateAspectRatio(currAspectRatio)
         }
+        binding.bottomAspectRatios.bottomAspectRatioSwap.showContentDescriptionOnLongClick()
 
         updateAspectRatioButtons()
     }
@@ -828,41 +848,66 @@ class EditActivity : BaseCropActivity() {
         updateAspectRatioButtons()
 
         binding.cropImageView.apply {
-            if (aspectRatio == ASPECT_RATIO_FREE) {
-                setFixedAspectRatio(false)
-            } else {
-                val newAspectRatio = when (aspectRatio) {
-                    ASPECT_RATIO_ONE_ONE -> Pair(1f, 1f)
-                    ASPECT_RATIO_FOUR_THREE -> Pair(4f, 3f)
-                    ASPECT_RATIO_SIXTEEN_NINE -> Pair(16f, 9f)
-                    else -> Pair(lastOtherAspectRatio!!.first, lastOtherAspectRatio!!.second)
+            val (long, short) = when (aspectRatio) {
+                ASPECT_RATIO_ONE_ONE -> 1 to 1
+                ASPECT_RATIO_FOUR_THREE -> 4 to 3
+                ASPECT_RATIO_THREE_TWO -> 3 to 2
+                ASPECT_RATIO_SIXTEEN_NINE -> 16 to 9
+                else -> {
+                    setFixedAspectRatio(false)
+                    return
                 }
+            }
 
-                setAspectRatio(newAspectRatio.first.toInt(), newAspectRatio.second.toInt())
+            if (isCropFramePortrait) {
+                setAspectRatio(short, long)
+            } else {
+                setAspectRatio(long, short)
             }
         }
     }
 
+    /** Fixed ratios start in the photo's own orientation, as it is shown. */
+    private fun matchCropFrameOrientationToPhoto() {
+        val image = binding.cropImageView.wholeImageRect ?: return
+        val isTurned = binding.cropImageView.rotatedDegrees % 180 != 0
+        val shownWidth = if (isTurned) image.height() else image.width()
+        val shownHeight = if (isTurned) image.width() else image.height()
+        isCropFramePortrait = shownHeight > shownWidth
+    }
+
     private fun updateAspectRatioButtons() {
+        val ratios = binding.bottomAspectRatios
         arrayOf(
-            binding.bottomAspectRatios.bottomAspectRatioFree,
-            binding.bottomAspectRatios.bottomAspectRatioOneOne,
-            binding.bottomAspectRatios.bottomAspectRatioFourThree,
-            binding.bottomAspectRatios.bottomAspectRatioSixteenNine,
-            binding.bottomAspectRatios.bottomAspectRatioOther,
+            ratios.bottomAspectRatioFree,
+            ratios.bottomAspectRatioOneOne,
+            ratios.bottomAspectRatioFourThree,
+            ratios.bottomAspectRatioThreeTwo,
+            ratios.bottomAspectRatioSixteenNine,
         ).forEach {
             it.setTextColor(Color.WHITE)
+            it.setEnabledDimmed(!isAspectRatioLocked)
         }
 
         val currentAspectRatioButton = when (currAspectRatio) {
-            ASPECT_RATIO_FREE -> binding.bottomAspectRatios.bottomAspectRatioFree
-            ASPECT_RATIO_ONE_ONE -> binding.bottomAspectRatios.bottomAspectRatioOneOne
-            ASPECT_RATIO_FOUR_THREE -> binding.bottomAspectRatios.bottomAspectRatioFourThree
-            ASPECT_RATIO_SIXTEEN_NINE -> binding.bottomAspectRatios.bottomAspectRatioSixteenNine
-            else -> binding.bottomAspectRatios.bottomAspectRatioOther
+            ASPECT_RATIO_ONE_ONE -> ratios.bottomAspectRatioOneOne
+            ASPECT_RATIO_FOUR_THREE -> ratios.bottomAspectRatioFourThree
+            ASPECT_RATIO_THREE_TWO -> ratios.bottomAspectRatioThreeTwo
+            ASPECT_RATIO_SIXTEEN_NINE -> ratios.bottomAspectRatioSixteenNine
+            else -> ratios.bottomAspectRatioFree
         }
 
         currentAspectRatioButton.setTextColor(getProperPrimaryColor())
+
+        // Free and 1:1 have no orientation to swap.
+        val canSwap = !isAspectRatioLocked &&
+            currAspectRatio != ASPECT_RATIO_FREE && currAspectRatio != ASPECT_RATIO_ONE_ONE
+        ratios.bottomAspectRatioSwap.setEnabledDimmed(canSwap)
+    }
+
+    private fun View.setEnabledDimmed(enabled: Boolean) {
+        isEnabled = enabled
+        alpha = if (enabled) 1f else DISABLED_ALPHA
     }
 
     private fun updateCropRotateActionButtons() {

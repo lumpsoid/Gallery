@@ -24,7 +24,6 @@
     <string name="editor">सम्पादक</string>
     <string name="rotate">घुमाउने</string>
     <string name="free_aspect_ratio">स्वतन्त्र</string>
-    <string name="other_aspect_ratio">अन्य</string>
     <string name="set_as_wallpaper">वालपेपरको रुपमा स्थापित गर्नुहोस</string>
     <string name="home_screen">होम स्क्रिन</string>
     <string name="lock_screen">लक स्क्रिन</string>

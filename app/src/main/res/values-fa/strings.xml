@@ -128,7 +128,6 @@
     <string name="file_thumbnail_style">سبک ریزنمای فایل</string>
     <string name="wallpaper">پس‌زمینه</string>
     <string name="free_aspect_ratio">آزاد</string>
-    <string name="other_aspect_ratio">غیره</string>
     <string name="set_as_wallpaper">تنظیم به عنوان پس‌زمینه</string>
     <string name="set_as_wallpaper_failed">تنظیم به عنوان پس‌زمینه انجام نشد</string>
     <string name="set_as_wallpaper_with">تنظیم به عنوان پس‌زمینه با:</string>

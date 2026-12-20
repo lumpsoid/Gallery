@@ -59,7 +59,6 @@
     <string name="draw">Peintio</string>
     <string name="flip">Cildroi</string>
     <string name="flip_horizontally">Cildroi\'n llorweddol</string>
-    <string name="other_aspect_ratio">Arall</string>
     <string name="wallpaper">Papur wal</string>
     <string name="set_as_wallpaper">Gosod fel papur wal</string>
     <string name="set_as_wallpaper_failed">Wedi methu gosod fel papur wal</string>

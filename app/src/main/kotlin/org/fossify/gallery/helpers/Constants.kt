@@ -238,7 +238,7 @@ const val ASPECT_RATIO_FREE = 0
 const val ASPECT_RATIO_ONE_ONE = 1
 const val ASPECT_RATIO_FOUR_THREE = 2
 const val ASPECT_RATIO_SIXTEEN_NINE = 3
-const val ASPECT_RATIO_OTHER = 4
+const val ASPECT_RATIO_THREE_TWO = 4
 
 // constants related to image quality
 const val LOW_TILE_DPI = 160

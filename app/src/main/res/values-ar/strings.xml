@@ -103,7 +103,6 @@
     <string name="flip_horizontally">اقلب أفقيًا</string>
     <string name="flip_vertically">اقلب عموديًا</string>
     <string name="free_aspect_ratio">حر</string>
-    <string name="other_aspect_ratio">أخرى</string>
     <string name="set_as_wallpaper">عيِّن كخلفية</string>
     <string name="set_as_wallpaper_failed">فشل التعيين كخلفية</string>
     <string name="set_as_wallpaper_with">عيِّن كخلفية باستخدام:</string>

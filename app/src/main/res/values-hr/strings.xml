@@ -100,7 +100,6 @@
     <string name="flip_horizontally">Preokreni vodoravno</string>
     <string name="flip_vertically">Preokreni okomito</string>
     <string name="free_aspect_ratio">Slobodan</string>
-    <string name="other_aspect_ratio">Drugi</string>
     <string name="set_as_wallpaper">Postavi kao sliku pozadine</string>
     <string name="set_as_wallpaper_failed">Postavljanje kao slike pozadine neuspjelo</string>
     <string name="set_as_wallpaper_with">Postavi kao sliku pozadine pomoću:</string>

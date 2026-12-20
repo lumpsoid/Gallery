@@ -94,7 +94,6 @@
     <string name="flip_horizontally">Lật ngang</string>
     <string name="flip_vertically">Lật dọc</string>
     <string name="free_aspect_ratio">Tự do</string>
-    <string name="other_aspect_ratio">Khác</string>
     <string name="wallpaper">Hình nền</string>
     <string name="set_as_wallpaper">Cài làm hình nền</string>
     <string name="set_as_wallpaper_failed">Cài làm hình nền không thành công</string>

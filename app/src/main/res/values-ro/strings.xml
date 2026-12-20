@@ -80,7 +80,6 @@
     <string name="flip_horizontally">Flip orizontal</string>
     <string name="flip_vertically">Flip vertical</string>
     <string name="free_aspect_ratio">Liber</string>
-    <string name="other_aspect_ratio">Altele</string>
     <string name="set_as_wallpaper">Setează ca imagine de fundal</string>
     <string name="set_as_wallpaper_failed">Setarea ca imagine de fundal a eşuat</string>
     <string name="set_as_wallpaper_with">Setează ca imagine de fundal cu:</string>

@@ -94,7 +94,6 @@
     <string name="flip_horizontally">Horizontalmente</string>
     <string name="flip_vertically">Verticalmente</string>
     <string name="free_aspect_ratio">Livre</string>
-    <string name="other_aspect_ratio">Outro</string>
     <string name="set_as_wallpaper">Definir como plano de fundo</string>
     <string name="set_as_wallpaper_failed">Falha ao definir como plano de fundo</string>
     <string name="set_as_wallpaper_with">Definir plano de fundo com:</string>
