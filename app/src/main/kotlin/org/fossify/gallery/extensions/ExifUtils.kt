@@ -175,3 +175,32 @@ fun Context.writeExif(exif: ExifInterface?, uri: Uri?) {
         }
     )
 }
+
+/**
+ * The EXIF orientation that shows the stored pixels rotated clockwise by [degrees]
+ * (a multiple of 90) and then flipped, the order the image cropper applies them in.
+ */
+fun exifOrientationFor(degrees: Int, flipHorizontally: Boolean, flipVertically: Boolean): Int {
+    // Each orientation as the 2x2 matrix [a, b, c, d] it applies to (x, y) with y pointing down.
+    val orientations = mapOf(
+        listOf(1, 0, 0, 1) to ExifInterface.ORIENTATION_NORMAL,
+        listOf(-1, 0, 0, 1) to ExifInterface.ORIENTATION_FLIP_HORIZONTAL,
+        listOf(-1, 0, 0, -1) to ExifInterface.ORIENTATION_ROTATE_180,
+        listOf(1, 0, 0, -1) to ExifInterface.ORIENTATION_FLIP_VERTICAL,
+        listOf(0, 1, 1, 0) to ExifInterface.ORIENTATION_TRANSPOSE,
+        listOf(0, -1, 1, 0) to ExifInterface.ORIENTATION_ROTATE_90,
+        listOf(0, -1, -1, 0) to ExifInterface.ORIENTATION_TRANSVERSE,
+        listOf(0, 1, -1, 0) to ExifInterface.ORIENTATION_ROTATE_270,
+    )
+
+    // One clockwise quarter turn maps (x, y) to (-y, x).
+    var m = listOf(1, 0, 0, 1)
+    repeat(((degrees % 360 + 360) % 360) / 90) {
+        m = listOf(-m[2], -m[3], m[0], m[1])
+    }
+
+    val sx = if (flipHorizontally) -1 else 1
+    val sy = if (flipVertically) -1 else 1
+    m = listOf(sx * m[0], sx * m[1], sy * m[2], sy * m[3])
+    return orientations.getValue(m)
+}
