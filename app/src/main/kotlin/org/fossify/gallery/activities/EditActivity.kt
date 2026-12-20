@@ -87,6 +87,7 @@ import org.fossify.gallery.helpers.ASPECT_RATIO_ONE_ONE
 import org.fossify.gallery.helpers.ASPECT_RATIO_SIXTEEN_NINE
 import org.fossify.gallery.helpers.ASPECT_RATIO_THREE_TWO
 import org.fossify.gallery.helpers.ColorModeHelper
+import org.fossify.gallery.helpers.CropDraft
 import org.fossify.gallery.helpers.CropState
 import org.fossify.gallery.helpers.EditUndo
 import org.fossify.gallery.helpers.FilterThumbnailsManager
@@ -130,6 +131,12 @@ class EditActivity : BaseCropActivity() {
 
     // Whether a fixed ratio is applied as portrait (3:4) rather than landscape (4:3).
     private var isCropFramePortrait = false
+
+    // The crop state right after the photo loaded, to tell whether the user changed it.
+    private var loadedCropState: CropState? = null
+    private var wasCropDraftChecked = false
+    @Volatile
+    private var wasSaved = false
 
     // Where the crop frame was after the last drag, to tell a move from a resize.
     private var lastReleasedCropRect: Rect? = null
@@ -185,6 +192,13 @@ class EditActivity : BaseCropActivity() {
         isEditingWithThirdParty = false
         binding.bottomEditorDrawActions.bottomDrawWidth.setColors(getProperTextColor(), getProperPrimaryColor(), getProperBackgroundColor())
         setupTopAppBar(binding.editorAppbar, NavigationIcon.Arrow)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (isFinishing) {
+            keepUnsavedCropAsDraft()
+        }
     }
 
     override fun onStop() {
@@ -365,7 +379,42 @@ class EditActivity : BaseCropActivity() {
         matchCropFrameOrientationToPhoto()
         updateAspectRatio(currAspectRatio)
         lastReleasedCropRect = binding.cropImageView.cropRect
+        loadedCropState = captureCropState()
         updateCropMoveHint()
+        restoreCropDraft()
+    }
+
+    private fun cropDraftKey() = uri?.toString()
+
+    /** Leaving without saving keeps the crop, so an accidental Back loses nothing. */
+    private fun keepUnsavedCropAsDraft() {
+        val key = cropDraftKey() ?: return
+        val current = captureCropState()
+        if (wasSaved || current == null || !binding.cropImageView.isVisible() || !isChangedFromLoaded(current)) {
+            CropDraft.clear(key)
+            return
+        }
+        CropDraft.save(key, current)
+    }
+
+    private fun isChangedFromLoaded(state: CropState): Boolean {
+        val loaded = loadedCropState ?: return false
+        return state.cropRect != loaded.cropRect ||
+            state.rotatedDegrees != loaded.rotatedDegrees ||
+            state.isFlippedHorizontally != loaded.isFlippedHorizontally ||
+            state.isFlippedVertically != loaded.isFlippedVertically
+    }
+
+    private fun restoreCropDraft() {
+        if (wasCropDraftChecked) return
+        wasCropDraftChecked = true
+        val draft = CropDraft.take(cropDraftKey() ?: return) ?: return
+
+        restoreCropState(draft)
+        Snackbar.make(binding.root, R.string.crop_draft_restored, Snackbar.LENGTH_LONG)
+            .setAnchorView(binding.bottomAspectRatios.root)
+            .setAction(org.fossify.commons.R.string.discard) { resetCrop() }
+            .show()
     }
 
     /** A drag that kept the frame's size but changed its place was a move. */
@@ -1140,6 +1189,7 @@ class EditActivity : BaseCropActivity() {
                 writeExif(oldExif, uri)
 
                 runOnUiThread {
+                    wasSaved = true
                     if (isCropCommit) {
                         finishCropResultForContent(uri)
                     } else {
@@ -1162,6 +1212,7 @@ class EditActivity : BaseCropActivity() {
     }
 
     private fun scanFinalPath(path: String) {
+        wasSaved = true
         val paths = arrayListOf(path)
         rescanPaths(paths) {
             fixDateTaken(paths, false)
