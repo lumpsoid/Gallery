@@ -8,9 +8,14 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.provider.MediaStore
+import android.view.ViewGroup
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.graphics.scale
 import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnLayout
+import androidx.core.view.updateLayoutParams
 import androidx.exifinterface.media.ExifInterface
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -157,6 +162,7 @@ class EditActivity : BaseCropActivity() {
         }
 
         setupOptionsMenu()
+        keepCropFrameClearOfScreenEdges()
         handlePermission(getPermissionToRequest()) {
             if (!it) {
                 toast(org.fossify.commons.R.string.no_storage_permissions)
@@ -333,6 +339,24 @@ class EditActivity : BaseCropActivity() {
                 currAspectRatio = ASPECT_RATIO_ONE_ONE
                 setFixedAspectRatio(true)
                 binding.bottomEditorCropRotateActions.bottomAspectRatio.beGone()
+            }
+        }
+    }
+
+    /**
+     * The crop frame starts as the whole image, so on a full-width photo its side handles
+     * would sit in the system back-gesture zone, and dragging one would close the editor.
+     * Inset the crop view past that zone, plus a little room so a handle is easy to grab.
+     */
+    private fun keepCropFrameClearOfScreenEdges() {
+        val clearance = resources.getDimensionPixelSize(R.dimen.crop_edge_clearance)
+        // Read the window's own insets: an ancestor may consume them before they reach us.
+        binding.activityEditHolder.doOnLayout { holder ->
+            val insets = ViewCompat.getRootWindowInsets(holder) ?: return@doOnLayout
+            val gestures = insets.getInsets(WindowInsetsCompat.Type.systemGestures())
+            binding.cropImageView.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                leftMargin = gestures.left + clearance
+                rightMargin = gestures.right + clearance
             }
         }
     }
