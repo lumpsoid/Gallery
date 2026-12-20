@@ -88,17 +88,19 @@ import org.fossify.gallery.helpers.ASPECT_RATIO_SIXTEEN_NINE
 import org.fossify.gallery.helpers.ASPECT_RATIO_THREE_TWO
 import org.fossify.gallery.helpers.ColorModeHelper
 import org.fossify.gallery.helpers.CropDraft
-import org.fossify.gallery.helpers.CropState
 import org.fossify.gallery.helpers.EditUndo
 import org.fossify.gallery.helpers.FilterThumbnailsManager
 import org.fossify.gallery.helpers.getPermissionToRequest
+import org.fossify.gallery.helpers.isShownPortrait
 import org.fossify.gallery.helpers.reshapeCropFrame
+import org.fossify.gallery.helpers.shownRatioSides
 import org.fossify.gallery.helpers.toShownCropFrame
+import org.fossify.gallery.models.CropState
 import org.fossify.gallery.models.FilterItem
+import org.fossify.gallery.models.PixelRect
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
-import kotlin.math.abs
 import kotlin.math.max
 
 class EditActivity : BaseCropActivity() {
@@ -144,7 +146,7 @@ class EditActivity : BaseCropActivity() {
     private var wasSaved = false
 
     // Where the crop frame was after the last drag, to tell a move from a resize.
-    private var lastReleasedCropRect: Rect? = null
+    private var lastReleasedCropRect: PixelRect? = null
     private var isCropIntent = false
     private var isAspectRatioLocked = false
     private var isEditingWithThirdParty = false
@@ -383,7 +385,7 @@ class EditActivity : BaseCropActivity() {
     private fun onCropImageLoaded() {
         matchCropFrameOrientationToPhoto()
         updateAspectRatio(currAspectRatio)
-        lastReleasedCropRect = binding.cropImageView.cropRect
+        lastReleasedCropRect = binding.cropImageView.cropFrame
         loadedCropState = captureCropState()
         updateCropMoveHint()
         restoreCropDraft()
@@ -394,20 +396,19 @@ class EditActivity : BaseCropActivity() {
     /** Leaving without saving keeps the crop, so an accidental Back loses nothing. */
     private fun keepUnsavedCropAsDraft() {
         val key = cropDraftKey() ?: return
-        val current = captureCropState()
-        if (wasSaved || current == null || !binding.cropImageView.isVisible() || !isChangedFromLoaded(current)) {
-            CropDraft.clear(key)
-            return
+        val unsaved = captureCropState()?.takeIf {
+            !wasSaved && binding.cropImageView.isVisible() && isChangedFromLoaded(it)
         }
-        CropDraft.save(key, current)
+        if (unsaved == null) {
+            CropDraft.clear(key)
+        } else {
+            CropDraft.save(key, unsaved)
+        }
     }
 
     private fun isChangedFromLoaded(state: CropState): Boolean {
         val loaded = loadedCropState ?: return false
-        return state.cropRect != loaded.cropRect ||
-            state.rotatedDegrees != loaded.rotatedDegrees ||
-            state.isFlippedHorizontally != loaded.isFlippedHorizontally ||
-            state.isFlippedVertically != loaded.isFlippedVertically
+        return state.hasEditsComparedTo(loaded)
     }
 
     private fun restoreCropDraft() {
@@ -423,15 +424,12 @@ class EditActivity : BaseCropActivity() {
     }
 
     /** A drag that kept the frame's size but changed its place was a move. */
-    private fun noteIfCropFrameWasMoved(rect: Rect?) {
+    private fun noteIfCropFrameWasMoved(rect: PixelRect?) {
         val previous = lastReleasedCropRect
         lastReleasedCropRect = rect
         if (rect == null || previous == null || config.wasCropFrameMoved) return
 
-        // The cropper rounds to whole pixels, so allow a pixel of drift in size.
-        val sameSize = abs(rect.width() - previous.width()) <= 1 &&
-            abs(rect.height() - previous.height()) <= 1
-        if (sameSize && (rect.left != previous.left || rect.top != previous.top)) {
+        if (rect.isMovedFrom(previous)) {
             config.wasCropFrameMoved = true
             updateCropMoveHint()
         }
@@ -725,7 +723,7 @@ class EditActivity : BaseCropActivity() {
         }
 
         binding.cropImageView.setOnSetCropOverlayReleasedListener { rect ->
-            noteIfCropFrameWasMoved(rect)
+            noteIfCropFrameWasMoved(rect?.toPixelRect())
         }
 
         binding.bottomEditorCropRotateActions.bottomRotate.setOnClickListener {
@@ -922,42 +920,29 @@ class EditActivity : BaseCropActivity() {
         updateAspectRatioButtons()
 
         binding.cropImageView.apply {
-            val (long, short) = when (aspectRatio) {
-                ASPECT_RATIO_ONE_ONE -> 1 to 1
-                ASPECT_RATIO_FOUR_THREE -> 4 to 3
-                ASPECT_RATIO_THREE_TWO -> 3 to 2
-                ASPECT_RATIO_SIXTEEN_NINE -> 16 to 9
-                else -> {
-                    // Unlocking also rebuilds the frame, from the last frame placed but with
-                    // the current zoom, which squeezes it into a sliver once zoomed. Keep the
-                    // user's frame as it is instead.
-                    val before = cropRect
-                    withoutAutoZoom {
-                        setFixedAspectRatio(false)
-                        if (before != null) {
-                            placeCropFrame(before, rotatedDegrees, isFlippedHorizontally, isFlippedVertically)
-                        }
+            val (shownWidth, shownHeight) = shownRatioSides(aspectRatio, isCropFramePortrait) ?: run {
+                // Free. Unlocking also rebuilds the frame, from the last frame placed but with
+                // the current zoom, which squeezes it into a sliver once zoomed. Keep the
+                // user's frame as it is instead.
+                val before = cropFrame
+                withoutAutoZoom {
+                    setFixedAspectRatio(false)
+                    if (before != null) {
+                        placeCropFrame(before, rotatedDegrees, isFlippedHorizontally, isFlippedVertically)
                     }
-                    return
                 }
+                return
             }
 
-            val (shownWidth, shownHeight) = if (isCropFramePortrait) short to long else long to short
             // Changing the ratio rebuilds the frame centred on the whole photo, which can be
             // anywhere on screen once zoomed. Remember the user's frame to reshape it instead.
-            val before = cropRect
+            val before = cropFrame
             withoutAutoZoom {
                 setAspectRatio(shownWidth, shownHeight)
 
-                val image = wholeImageRect
+                val image = wholeImageFrame
                 if (before != null && image != null) {
-                    // The frame is kept in the photo's own pixels, before rotation.
-                    val isTurned = rotatedDegrees % 180 != 0
-                    val reshaped = if (isTurned) {
-                        reshapeCropFrame(before, image, shownHeight, shownWidth)
-                    } else {
-                        reshapeCropFrame(before, image, shownWidth, shownHeight)
-                    }
+                    val reshaped = reshapeCropFrame(before, image, shownWidth, shownHeight, rotatedDegrees)
                     placeCropFrame(reshaped, rotatedDegrees, isFlippedHorizontally, isFlippedVertically)
                 }
             }
@@ -985,7 +970,7 @@ class EditActivity : BaseCropActivity() {
      * with its current zoom and then zooms again, which misplaces it when zoomed in,
      * so start from the unzoomed photo.
      */
-    private fun placeCropFrame(rect: Rect, degrees: Int, flipHorizontally: Boolean, flipVertically: Boolean) {
+    private fun placeCropFrame(rect: PixelRect, degrees: Int, flipHorizontally: Boolean, flipVertically: Boolean) {
         binding.cropImageView.apply {
             // Also puts back the photo's own rotation and no flips, so reapply the user's.
             resetCropRect()
@@ -993,19 +978,27 @@ class EditActivity : BaseCropActivity() {
             isFlippedHorizontally = flipHorizontally
             isFlippedVertically = flipVertically
             // The getter gives the photo's own pixels, the setter wants the photo as shown.
-            val image = wholeImageRect ?: return
-            cropRect = toShownCropFrame(rect, image, degrees, flipHorizontally, flipVertically)
+            val image = wholeImageFrame ?: return
+            cropRect = toShownCropFrame(rect, image, degrees, flipHorizontally, flipVertically).toRect()
         }
     }
 
     /** Fixed ratios start in the photo's own orientation, as it is shown. */
     private fun matchCropFrameOrientationToPhoto() {
-        val image = binding.cropImageView.wholeImageRect ?: return
-        val isTurned = binding.cropImageView.rotatedDegrees % 180 != 0
-        val shownWidth = if (isTurned) image.height() else image.width()
-        val shownHeight = if (isTurned) image.width() else image.height()
-        isCropFramePortrait = shownHeight > shownWidth
+        val image = binding.cropImageView.wholeImageFrame ?: return
+        isCropFramePortrait = isShownPortrait(image, binding.cropImageView.rotatedDegrees)
     }
+
+    // The crop rules work on plain PixelRects; Android's Rect stays at the cropper's edge.
+    private val CropImageView.cropFrame: PixelRect?
+        get() = cropRect?.toPixelRect()
+
+    private val CropImageView.wholeImageFrame: PixelRect?
+        get() = wholeImageRect?.toPixelRect()
+
+    private fun Rect.toPixelRect() = PixelRect(left, top, right, bottom)
+
+    private fun PixelRect.toRect() = Rect(left, top, right, bottom)
 
     private fun updateAspectRatioButtons() {
         val ratios = binding.bottomAspectRatios
@@ -1044,7 +1037,7 @@ class EditActivity : BaseCropActivity() {
     private fun captureCropState(): CropState? {
         val cropView = binding.cropImageView
         return CropState(
-            cropRect = cropView.cropRect ?: return null,
+            cropRect = cropView.cropFrame ?: return null,
             rotatedDegrees = cropView.rotatedDegrees,
             isFlippedHorizontally = cropView.isFlippedHorizontally,
             isFlippedVertically = cropView.isFlippedVertically,

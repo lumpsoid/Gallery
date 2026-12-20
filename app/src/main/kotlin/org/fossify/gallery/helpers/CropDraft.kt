@@ -1,5 +1,7 @@
 package org.fossify.gallery.helpers
 
+import org.fossify.gallery.models.CropState
+
 /**
  * The crop the user left the editor with, without saving, so reopening the same photo
  * brings it back. A swipe meant to drag a handle can close the editor; this makes that
