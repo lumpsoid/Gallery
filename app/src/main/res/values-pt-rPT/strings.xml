@@ -59,7 +59,6 @@
     <string name="resize_factor_error">Introduza um número entre 10 e 90</string>
     <string name="home_screen">Ecrã principal</string>
     <string name="include_folders">Pastas incluídas</string>
-    <string name="crop">Recortar</string>
     <string name="draw">Desenhar</string>
     <string name="include_photos">Incluir fotos</string>
     <string name="include_videos">Incluir vídeos</string>

@@ -95,7 +95,6 @@
     <string name="rotate_right">Повернуть вправо</string>
     <string name="rotate_one_eighty">Перевернуть на 180°</string>
     <string name="transform">Трансформация</string>
-    <string name="crop">Обрезать</string>
     <string name="draw">Рисовать</string>
     <string name="flip">Отразить</string>
     <string name="flip_horizontally">По горизонтали</string>

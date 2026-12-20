@@ -90,7 +90,6 @@
     <string name="rotate_right">向右轉</string>
     <string name="rotate_one_eighty">旋轉 180º</string>
     <string name="transform">變形</string>
-    <string name="crop">裁切</string>
     <string name="draw">繪畫</string>
     <string name="flip">翻轉</string>
     <string name="flip_horizontally">水平翻轉</string>

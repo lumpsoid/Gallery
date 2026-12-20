@@ -209,7 +209,6 @@
         <item quantity="two">נכשל שינוי הגודל של שתי תמונות</item>
         <item quantity="other">נכשל שינוי הגודל של %d תמונות</item>
     </plurals>
-    <string name="crop">חיתוך</string>
     <string name="allow_changing_aspect_ratio">לאפשר לשנות את יחס הגובה־רוחב</string>
     <string name="import_favorite_paths">ייבוא מועדפים</string>
     <string name="faq_2_title">נעלתי את האפליקציה עם סיסמה, אבל שכחתי אותה. מה אני יכול לעשות?</string>

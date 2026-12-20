@@ -229,7 +229,6 @@
     <string name="advanced_editor">மேம்பட்ட திருத்தி</string>
     <string name="overwrite_original">அசல் மேலெழுதவும்</string>
     <string name="transform">உருமாற்று</string>
-    <string name="crop">செதுக்கு</string>
     <string name="draw">வரையவும்</string>
     <string name="wallpaper">வால்பேப்பர்</string>
     <string name="allow_changing_aspect_ratio">விகிதத்தை மாற்ற அனுமதிக்கவும்</string>

@@ -97,7 +97,6 @@
     <string name="rotate_right">تدوير لليمين</string>
     <string name="rotate_one_eighty">تدوير بزاوية 180º</string>
     <string name="transform">تحويل</string>
-    <string name="crop">قصّ</string>
     <string name="draw">ارسم</string>
     <string name="flip">اعكس</string>
     <string name="flip_horizontally">اقلب أفقيًا</string>

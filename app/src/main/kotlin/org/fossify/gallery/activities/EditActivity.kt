@@ -28,6 +28,7 @@ import com.bumptech.glide.request.RequestListener
 import com.bumptech.glide.request.RequestOptions
 import com.bumptech.glide.request.target.Target
 import com.canhub.cropper.CropImageView
+import com.google.android.material.snackbar.Snackbar
 import com.zomato.photofilters.FilterPack
 import com.zomato.photofilters.imageprocessors.Filter
 import org.fossify.commons.dialogs.ColorPickerDialog
@@ -85,6 +86,7 @@ import org.fossify.gallery.helpers.ASPECT_RATIO_ONE_ONE
 import org.fossify.gallery.helpers.ASPECT_RATIO_SIXTEEN_NINE
 import org.fossify.gallery.helpers.ASPECT_RATIO_THREE_TWO
 import org.fossify.gallery.helpers.ColorModeHelper
+import org.fossify.gallery.helpers.CropState
 import org.fossify.gallery.helpers.EditUndo
 import org.fossify.gallery.helpers.FilterThumbnailsManager
 import org.fossify.gallery.helpers.getPermissionToRequest
@@ -114,9 +116,6 @@ class EditActivity : BaseCropActivity() {
         private const val PRIMARY_ACTION_DRAW = 3
 
         private const val DISABLED_ALPHA = 0.4f
-
-        private const val CROP_ROTATE_NONE = 0
-        private const val CROP_ROTATE_ASPECT_RATIO = 1
     }
 
     private lateinit var saveUri: Uri
@@ -125,7 +124,6 @@ class EditActivity : BaseCropActivity() {
     private var resizeHeight = 0
     private var drawColor = 0
     private var currPrimaryAction = PRIMARY_ACTION_NONE
-    private var currCropRotateAction = CROP_ROTATE_ASPECT_RATIO
     private var currAspectRatio = ASPECT_RATIO_FREE
 
     // Whether a fixed ratio is applied as portrait (3:4) rather than landscape (4:3).
@@ -659,17 +657,8 @@ class EditActivity : BaseCropActivity() {
             binding.cropImageView.flipImageVertically()
         }
 
-        binding.bottomEditorCropRotateActions.bottomAspectRatio.setOnClickListener {
-            currCropRotateAction = if (currCropRotateAction == CROP_ROTATE_ASPECT_RATIO) {
-                binding.cropImageView.guidelines = CropImageView.Guidelines.OFF
-                binding.bottomAspectRatios.root.beGone()
-                CROP_ROTATE_NONE
-            } else {
-                binding.cropImageView.guidelines = CropImageView.Guidelines.ON
-                binding.bottomAspectRatios.root.beVisible()
-                CROP_ROTATE_ASPECT_RATIO
-            }
-            updateCropRotateActionButtons()
+        binding.bottomEditorCropRotateActions.bottomReset.setOnClickListener {
+            resetCrop()
         }
 
         arrayOf(
@@ -677,7 +666,7 @@ class EditActivity : BaseCropActivity() {
             binding.bottomEditorCropRotateActions.bottomResize,
             binding.bottomEditorCropRotateActions.bottomFlipHorizontally,
             binding.bottomEditorCropRotateActions.bottomFlipVertically,
-            binding.bottomEditorCropRotateActions.bottomAspectRatio
+            binding.bottomEditorCropRotateActions.bottomReset
         ).forEach {
             it.showContentDescriptionOnLongClick()
         }
@@ -831,11 +820,7 @@ class EditActivity : BaseCropActivity() {
             }
         }
 
-        if (currPrimaryAction != PRIMARY_ACTION_CROP_ROTATE) {
-            binding.bottomAspectRatios.root.beGone()
-            currCropRotateAction = CROP_ROTATE_NONE
-        }
-        updateCropRotateActionButtons()
+        binding.bottomAspectRatios.root.beVisibleIf(currPrimaryAction == PRIMARY_ACTION_CROP_ROTATE)
     }
 
     private fun applyFilter(filterItem: FilterItem) {
@@ -910,17 +895,43 @@ class EditActivity : BaseCropActivity() {
         alpha = if (enabled) 1f else DISABLED_ALPHA
     }
 
-    private fun updateCropRotateActionButtons() {
-        arrayOf(binding.bottomEditorCropRotateActions.bottomAspectRatio).forEach {
-            it.applyColorFilter(Color.WHITE)
-        }
+    private fun captureCropState(): CropState? {
+        val cropView = binding.cropImageView
+        return CropState(
+            cropRect = cropView.cropRect ?: return null,
+            rotatedDegrees = cropView.rotatedDegrees,
+            isFlippedHorizontally = cropView.isFlippedHorizontally,
+            isFlippedVertically = cropView.isFlippedVertically,
+            aspectRatio = currAspectRatio,
+            isFramePortrait = isCropFramePortrait,
+        )
+    }
 
-        val primaryActionView = when (currCropRotateAction) {
-            CROP_ROTATE_ASPECT_RATIO -> binding.bottomEditorCropRotateActions.bottomAspectRatio
-            else -> null
+    private fun restoreCropState(state: CropState) {
+        isCropFramePortrait = state.isFramePortrait
+        updateAspectRatio(state.aspectRatio)
+        binding.cropImageView.apply {
+            rotatedDegrees = state.rotatedDegrees
+            isFlippedHorizontally = state.isFlippedHorizontally
+            isFlippedVertically = state.isFlippedVertically
+            // Last, since rotating and changing the ratio both move the frame.
+            cropRect = state.cropRect
         }
+    }
 
-        primaryActionView?.applyColorFilter(getProperPrimaryColor())
+    /** Puts back the whole photo as loaded, with an Undo in case the tap was a slip. */
+    private fun resetCrop() {
+        val before = captureCropState() ?: return
+        if (!isAspectRatioLocked) {
+            updateAspectRatio(ASPECT_RATIO_FREE)
+        }
+        binding.cropImageView.resetCropRect()
+        matchCropFrameOrientationToPhoto()
+
+        Snackbar.make(binding.root, R.string.crop_was_reset, Snackbar.LENGTH_LONG)
+            .setAnchorView(binding.bottomAspectRatios.root)
+            .setAction(org.fossify.commons.R.string.undo) { restoreCropState(before) }
+            .show()
     }
 
     private fun updateDrawColor(color: Int) {

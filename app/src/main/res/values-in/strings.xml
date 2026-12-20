@@ -243,7 +243,6 @@
         <item quantity="other">Gagal mengubah ukuran %d gambar</item>
     </plurals>
     <string name="images_resized_successfully">Ukuran gambar berhasil diubah</string>
-    <string name="crop">Potong</string>
     <string name="wallpaper">Latar belakang</string>
     <string name="interval">Selang waktu</string>
     <string name="slide">Geser</string>

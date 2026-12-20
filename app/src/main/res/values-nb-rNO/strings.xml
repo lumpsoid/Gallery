@@ -92,7 +92,6 @@
     <string name="rotate_right">Roter til høyre</string>
     <string name="rotate_one_eighty">Roter med 180º</string>
     <string name="transform">Transformer</string>
-    <string name="crop">Beskjær</string>
     <string name="draw">Tegn</string>
     <string name="flip">Speilvend</string>
     <string name="flip_horizontally">Speilvend horisontalt</string>

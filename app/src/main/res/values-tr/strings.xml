@@ -97,7 +97,6 @@
     <string name="rotate_right">Sağa döndür</string>
     <string name="rotate_one_eighty">180º döndür</string>
     <string name="transform">Dönüştür</string>
-    <string name="crop">Kırp</string>
     <string name="draw">Çiz</string>
     <string name="flip">Çevir</string>
     <string name="flip_horizontally">Yatay olarak çevir</string>

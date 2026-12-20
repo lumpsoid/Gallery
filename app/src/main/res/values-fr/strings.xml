@@ -93,7 +93,6 @@
     <string name="rotate_right">Pivoter à droite</string>
     <string name="rotate_one_eighty">Pivoter à 180º</string>
     <string name="transform">Transformer</string>
-    <string name="crop">Rogner</string>
     <string name="draw">Dessiner</string>
     <string name="flip">Retourner</string>
     <string name="flip_horizontally">Retourner horizontalement</string>

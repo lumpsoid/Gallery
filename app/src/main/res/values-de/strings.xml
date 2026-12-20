@@ -87,7 +87,6 @@
     <string name="rotate_right">Nach rechts drehen</string>
     <string name="rotate_one_eighty">Um 180° drehen</string>
     <string name="transform">Umwandeln</string>
-    <string name="crop">Zuschneiden</string>
     <string name="draw">Zeichnen</string>
     <string name="flip">Spiegeln</string>
     <string name="flip_horizontally">Horizontal spiegeln</string>

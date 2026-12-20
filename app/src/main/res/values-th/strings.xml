@@ -98,7 +98,6 @@
     <string name="rotate_right">หมุนขวา</string>
     <string name="rotate_one_eighty">หมุน 180º</string>
     <string name="transform">ปรับรูปทรง</string>
-    <string name="crop">ครอป</string>
     <string name="draw">วาด</string>
     <string name="flip">พลิก</string>
     <string name="flip_horizontally">พลิกแนวนอน</string>
