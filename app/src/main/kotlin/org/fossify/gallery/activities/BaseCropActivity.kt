@@ -8,6 +8,7 @@ import com.canhub.cropper.CropImageView
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -30,14 +31,18 @@ abstract class BaseCropActivity : SimpleActivity() {
         bitmapCroppingJob = lifecycleScope.launch(CoroutineExceptionHandler { _, t ->
             onImageCropped(bitmap = null, error = Exception(t))
         }) {
-            val bitmap = withContext(Dispatchers.Default) {
-                cropImageView.getCroppedImage()
+            val bitmap = try {
+                withContext(Dispatchers.Default) {
+                    cropImageView.getCroppedImage()
+                }
+            } finally {
+                // Keep the spinner up for the whole crop, so the user doesn't tap ✓ again.
+                // A cancelled crop leaves it to the crop that replaced it.
+                if (bitmapCroppingJob == coroutineContext.job) {
+                    setCropProgressBarVisibility(false)
+                }
             }
             onImageCropped(bitmap, null)
-        }.apply {
-            lifecycleScope.launch(Dispatchers.Main) {
-                setCropProgressBarVisibility(false)
-            }
         }
     }
 }
