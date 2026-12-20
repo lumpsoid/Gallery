@@ -40,6 +40,7 @@ import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getRealPathFromURI
 import org.fossify.commons.extensions.isGone
+import org.fossify.commons.extensions.isJpg
 import org.fossify.commons.extensions.isPathOnOTG
 import org.fossify.commons.extensions.isVisible
 import org.fossify.commons.extensions.onGlobalLayout
@@ -62,6 +63,7 @@ import org.fossify.gallery.dialogs.ResizeDialog
 import org.fossify.gallery.dialogs.SaveAsDialog
 import org.fossify.gallery.extensions.config
 import org.fossify.gallery.extensions.ensureWritablePath
+import org.fossify.gallery.extensions.exifOrientationFor
 import org.fossify.gallery.extensions.fixDateTaken
 import org.fossify.gallery.extensions.getCompressionFormatFromUri
 import org.fossify.gallery.extensions.openEditor
@@ -384,10 +386,53 @@ class EditActivity : BaseCropActivity() {
         overwriteRequested = overwrite
         setOldExif()
         when {
-            binding.cropImageView.isVisible() -> cropImage()
+            binding.cropImageView.isVisible() -> {
+                if (!overwrite || !trySaveOrientationOnly()) {
+                    cropImage()
+                }
+            }
+
             binding.editorDrawCanvas.isVisible() -> saveDrawnImage()
             else -> saveFilteredImage(overwrite)
         }
+    }
+
+    /**
+     * When the only edits are rotations and flips of a JPEG, store them in the EXIF orientation
+     * tag instead of re-encoding the pixels, so the photo loses no quality.
+     * Returns false if the edit needs re-encoding; falls back to it itself if writing fails.
+     */
+    private fun trySaveOrientationOnly(): Boolean {
+        if (isCropIntent || resizeWidth > 0 || resizeHeight > 0) return false
+        val path = saveUri?.takeIf { it.scheme == "file" }?.path ?: return false
+        if (!path.isJpg()) return false
+
+        val cropView = binding.cropImageView
+        val cropRect = cropView.cropRect ?: return false
+        val wholeRect = cropView.wholeImageRect ?: return false
+        if (cropRect != wholeRect) return false
+
+        val orientation = exifOrientationFor(
+            degrees = cropView.rotatedDegrees,
+            flipHorizontally = cropView.isFlippedHorizontally,
+            flipVertically = cropView.isFlippedVertically
+        )
+
+        ensureWritablePath(targetPath = path, confirmOverwrite = false) {
+            ensureBackgroundThread {
+                try {
+                    ExifInterface(path).apply {
+                        setAttribute(ExifInterface.TAG_ORIENTATION, orientation.toString())
+                        saveAttributes()
+                    }
+                    setResult(RESULT_OK, intent)
+                    scanFinalPath(path)
+                } catch (_: Exception) {
+                    runOnUiThread { cropImage() }
+                }
+            }
+        }
+        return true
     }
 
     private fun saveDrawnImage() {
