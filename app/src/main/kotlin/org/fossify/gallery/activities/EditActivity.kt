@@ -93,6 +93,7 @@ import org.fossify.gallery.helpers.EditUndo
 import org.fossify.gallery.helpers.FilterThumbnailsManager
 import org.fossify.gallery.helpers.getPermissionToRequest
 import org.fossify.gallery.helpers.reshapeCropFrame
+import org.fossify.gallery.helpers.toShownCropFrame
 import org.fossify.gallery.models.FilterItem
 import java.io.File
 import java.io.FileOutputStream
@@ -982,7 +983,9 @@ class EditActivity : BaseCropActivity() {
             rotatedDegrees = degrees
             isFlippedHorizontally = flipHorizontally
             isFlippedVertically = flipVertically
-            cropRect = rect
+            // The getter gives the photo's own pixels, the setter wants the photo as shown.
+            val image = wholeImageRect ?: return
+            cropRect = toShownCropFrame(rect, image, degrees, flipHorizontally, flipVertically)
         }
     }
 
