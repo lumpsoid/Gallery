@@ -1058,7 +1058,15 @@ class EditActivity : BaseCropActivity() {
         if (!isAspectRatioLocked) {
             updateAspectRatio(ASPECT_RATIO_FREE)
         }
-        binding.cropImageView.resetCropRect()
+        // Clearing the frame below would otherwise start an auto-zoom that lands after the reset.
+        withoutAutoZoom {
+            binding.cropImageView.apply {
+                // Setting cropRect also makes it the frame resetCropRect goes back to. Clear it
+                // first, or Reset only puts back the last frame placed by a ratio change or an Undo.
+                cropRect = null
+                resetCropRect()
+            }
+        }
         matchCropFrameOrientationToPhoto()
 
         Snackbar.make(binding.root, R.string.crop_was_reset, UNDO_SNACKBAR_DURATION_MS)
