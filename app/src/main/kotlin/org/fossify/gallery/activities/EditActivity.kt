@@ -92,6 +92,7 @@ import org.fossify.gallery.helpers.CropState
 import org.fossify.gallery.helpers.EditUndo
 import org.fossify.gallery.helpers.FilterThumbnailsManager
 import org.fossify.gallery.helpers.getPermissionToRequest
+import org.fossify.gallery.helpers.reshapeCropFrame
 import org.fossify.gallery.models.FilterItem
 import java.io.File
 import java.io.FileOutputStream
@@ -931,11 +932,57 @@ class EditActivity : BaseCropActivity() {
                 }
             }
 
-            if (isCropFramePortrait) {
-                setAspectRatio(short, long)
-            } else {
-                setAspectRatio(long, short)
+            val (shownWidth, shownHeight) = if (isCropFramePortrait) short to long else long to short
+            // Changing the ratio rebuilds the frame centred on the whole photo, which can be
+            // anywhere on screen once zoomed. Remember the user's frame to reshape it instead.
+            val before = cropRect
+            withoutAutoZoom {
+                setAspectRatio(shownWidth, shownHeight)
+
+                val image = wholeImageRect
+                if (before != null && image != null) {
+                    // The frame is kept in the photo's own pixels, before rotation.
+                    val isTurned = rotatedDegrees % 180 != 0
+                    val reshaped = if (isTurned) {
+                        reshapeCropFrame(before, image, shownHeight, shownWidth)
+                    } else {
+                        reshapeCropFrame(before, image, shownWidth, shownHeight)
+                    }
+                    placeCropFrame(reshaped, rotatedDegrees, isFlippedHorizontally, isFlippedVertically)
+                }
             }
+        }
+    }
+
+    /**
+     * Each frame change starts an animated auto-zoom, and several in a row fight each
+     * other and leave the frame misplaced. Turning auto-zoom off zooms out at once;
+     * turning it back on zooms once, to fit the final frame.
+     */
+    private fun withoutAutoZoom(block: () -> Unit) {
+        val cropView = binding.cropImageView
+        val wasEnabled = cropView.isAutoZoomEnabled
+        cropView.isAutoZoomEnabled = false
+        try {
+            block()
+        } finally {
+            cropView.isAutoZoomEnabled = wasEnabled
+        }
+    }
+
+    /**
+     * Sets the crop frame, rotation and flips. The cropper maps a frame onto the screen
+     * with its current zoom and then zooms again, which misplaces it when zoomed in,
+     * so start from the unzoomed photo.
+     */
+    private fun placeCropFrame(rect: Rect, degrees: Int, flipHorizontally: Boolean, flipVertically: Boolean) {
+        binding.cropImageView.apply {
+            // Also puts back the photo's own rotation and no flips, so reapply the user's.
+            resetCropRect()
+            rotatedDegrees = degrees
+            isFlippedHorizontally = flipHorizontally
+            isFlippedVertically = flipVertically
+            cropRect = rect
         }
     }
 
@@ -996,13 +1043,9 @@ class EditActivity : BaseCropActivity() {
 
     private fun restoreCropState(state: CropState) {
         isCropFramePortrait = state.isFramePortrait
-        updateAspectRatio(state.aspectRatio)
-        binding.cropImageView.apply {
-            rotatedDegrees = state.rotatedDegrees
-            isFlippedHorizontally = state.isFlippedHorizontally
-            isFlippedVertically = state.isFlippedVertically
-            // Last, since rotating and changing the ratio both move the frame.
-            cropRect = state.cropRect
+        withoutAutoZoom {
+            updateAspectRatio(state.aspectRatio)
+            placeCropFrame(state.cropRect, state.rotatedDegrees, state.isFlippedHorizontally, state.isFlippedVertically)
         }
     }
 
