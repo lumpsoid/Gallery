@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Point
+import android.graphics.Rect
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -94,6 +95,7 @@ import org.fossify.gallery.models.FilterItem
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
+import kotlin.math.abs
 import kotlin.math.max
 
 class EditActivity : BaseCropActivity() {
@@ -128,6 +130,9 @@ class EditActivity : BaseCropActivity() {
 
     // Whether a fixed ratio is applied as portrait (3:4) rather than landscape (4:3).
     private var isCropFramePortrait = false
+
+    // Where the crop frame was after the last drag, to tell a move from a resize.
+    private var lastReleasedCropRect: Rect? = null
     private var isCropIntent = false
     private var isAspectRatioLocked = false
     private var isEditingWithThirdParty = false
@@ -359,6 +364,31 @@ class EditActivity : BaseCropActivity() {
     private fun onCropImageLoaded() {
         matchCropFrameOrientationToPhoto()
         updateAspectRatio(currAspectRatio)
+        lastReleasedCropRect = binding.cropImageView.cropRect
+        updateCropMoveHint()
+    }
+
+    /** A drag that kept the frame's size but changed its place was a move. */
+    private fun noteIfCropFrameWasMoved(rect: Rect?) {
+        val previous = lastReleasedCropRect
+        lastReleasedCropRect = rect
+        if (rect == null || previous == null || config.wasCropFrameMoved) return
+
+        // The cropper rounds to whole pixels, so allow a pixel of drift in size.
+        val sameSize = abs(rect.width() - previous.width()) <= 1 &&
+            abs(rect.height() - previous.height()) <= 1
+        if (sameSize && (rect.left != previous.left || rect.top != previous.top)) {
+            config.wasCropFrameMoved = true
+            updateCropMoveHint()
+        }
+    }
+
+    private fun updateCropMoveHint() {
+        binding.cropMoveHint.beVisibleIf(
+            !config.wasCropFrameMoved &&
+                currPrimaryAction == PRIMARY_ACTION_CROP_ROTATE &&
+                binding.cropImageView.isVisible()
+        )
     }
 
     private fun loadDrawCanvas() {
@@ -640,6 +670,10 @@ class EditActivity : BaseCropActivity() {
             }
         }
 
+        binding.cropImageView.setOnSetCropOverlayReleasedListener { rect ->
+            noteIfCropFrameWasMoved(rect)
+        }
+
         binding.bottomEditorCropRotateActions.bottomRotate.setOnClickListener {
             binding.cropImageView.rotateImage(90)
         }
@@ -821,6 +855,7 @@ class EditActivity : BaseCropActivity() {
         }
 
         binding.bottomAspectRatios.root.beVisibleIf(currPrimaryAction == PRIMARY_ACTION_CROP_ROTATE)
+        updateCropMoveHint()
     }
 
     private fun applyFilter(filterItem: FilterItem) {

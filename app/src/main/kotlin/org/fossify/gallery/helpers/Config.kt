@@ -501,6 +501,11 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(ALLOW_DOWN_GESTURE, true)
         set(allowDownGesture) = prefs.edit().putBoolean(ALLOW_DOWN_GESTURE, allowDownGesture).apply()
 
+    // Once the user has moved a crop frame, the editor stops telling them they can.
+    var wasCropFrameMoved: Boolean
+        get() = prefs.getBoolean(WAS_CROP_FRAME_MOVED, false)
+        set(wasCropFrameMoved) = prefs.edit().putBoolean(WAS_CROP_FRAME_MOVED, wasCropFrameMoved).apply()
+
     var groupDirectSubfolders: Boolean
         get() = prefs.getBoolean(GROUP_DIRECT_SUBFOLDERS, false)
         set(groupDirectSubfolders) = prefs.edit().putBoolean(GROUP_DIRECT_SUBFOLDERS, groupDirectSubfolders).apply()

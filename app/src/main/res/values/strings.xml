@@ -119,6 +119,7 @@
     <string name="swap_crop_orientation">Swap portrait and landscape</string>
     <string name="reset_crop">Reset rotation, flips and crop</string>
     <string name="crop_was_reset">Rotation, flips and crop reset</string>
+    <string name="crop_move_hint">Drag inside the frame to move it</string>
 
     <!-- Set wallpaper -->
     <string name="wallpaper">Wallpaper</string>
