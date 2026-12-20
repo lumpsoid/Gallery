@@ -92,13 +92,11 @@
     <string name="rotate_right">Rechtsom draaien</string>
     <string name="rotate_one_eighty">180º draaien</string>
     <string name="transform">Vervormen</string>
-    <string name="crop">Bijsnijden</string>
     <string name="draw">Tekenen</string>
     <string name="flip">Omdraaien</string>
     <string name="flip_horizontally">Horizontaal spiegelen</string>
     <string name="flip_vertically">Verticaal spiegelen</string>
     <string name="free_aspect_ratio">Vrij</string>
-    <string name="other_aspect_ratio">Anders</string>
     <string name="set_as_wallpaper">Als achtergrond instellen</string>
     <string name="set_as_wallpaper_failed">Achtergrond instellen mislukt</string>
     <string name="set_as_wallpaper_with">Achtergrond instellen met:</string>

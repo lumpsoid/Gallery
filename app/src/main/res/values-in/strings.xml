@@ -84,7 +84,6 @@
     <string name="flip_horizontally">Balik horizontal</string>
     <string name="flip_vertically">Balik vertikal</string>
     <string name="free_aspect_ratio">Bebas</string>
-    <string name="other_aspect_ratio">Lainnya</string>
     <string name="set_as_wallpaper">Setel sebagai Wallpaper</string>
     <string name="set_as_wallpaper_failed">Gagal menyetel sebagai Wallpaper</string>
     <string name="set_as_wallpaper_with">Setel sebagai Wallpaper dengan:</string>
@@ -244,7 +243,6 @@
         <item quantity="other">Gagal mengubah ukuran %d gambar</item>
     </plurals>
     <string name="images_resized_successfully">Ukuran gambar berhasil diubah</string>
-    <string name="crop">Potong</string>
     <string name="wallpaper">Latar belakang</string>
     <string name="interval">Selang waktu</string>
     <string name="slide">Geser</string>

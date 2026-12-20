@@ -93,13 +93,11 @@
     <string name="rotate_right">Kierrä oikealle</string>
     <string name="rotate_one_eighty">Kierrä 180º</string>
     <string name="transform">Muunna</string>
-    <string name="crop">Leikkaa</string>
     <string name="draw">Piirrä</string>
     <string name="flip">Käännä</string>
     <string name="flip_horizontally">Käännä vaakasuoraan</string>
     <string name="flip_vertically">Käännä pystysuoraan</string>
     <string name="free_aspect_ratio">Vapaa</string>
-    <string name="other_aspect_ratio">Muu</string>
     <string name="set_as_wallpaper">Aseta taustakuvaksi</string>
     <string name="set_as_wallpaper_failed">Taustakuvan asetus epäonnistui</string>
     <string name="set_as_wallpaper_with">Aseta taustakuvaksi sovelluksella:</string>

@@ -59,7 +59,6 @@
     <string name="resize_factor_error">Introduza um número entre 10 e 90</string>
     <string name="home_screen">Ecrã principal</string>
     <string name="include_folders">Pastas incluídas</string>
-    <string name="crop">Recortar</string>
     <string name="draw">Desenhar</string>
     <string name="include_photos">Incluir fotos</string>
     <string name="include_videos">Incluir vídeos</string>
@@ -92,7 +91,6 @@
     <string name="basic_editor">Editor básico</string>
     <string name="advanced_editor">Editor avançado</string>
     <string name="edit_image_with">Editar imagem com:</string>
-    <string name="other_aspect_ratio">Outra</string>
     <string name="setting_wallpaper">A definir como fundo de ecrã…</string>
     <string name="wallpaper_set_successfully">Fundo definido com sucesso</string>
     <string name="lock_screen">Ecrã de bloqueio</string>

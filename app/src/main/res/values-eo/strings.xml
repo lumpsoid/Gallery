@@ -89,7 +89,6 @@
     <string name="flip">Renversi</string>
     <string name="set_as_wallpaper_failed">Malsukcesis difini kiel ekranfono</string>
     <string name="free_aspect_ratio">Libera</string>
-    <string name="other_aspect_ratio">Alia</string>
     <string name="wallpaper">Ekranfono</string>
     <string name="set_as_wallpaper">Difini kiel ekranfono</string>
     <string name="flip_vertically">Renversi vertikale</string>
@@ -105,7 +104,6 @@
     <string name="edit_image_with">Redakti bildon per:</string>
     <string name="rotate_right">Turni dekstre</string>
     <string name="rotate_one_eighty">Turni 180°</string>
-    <string name="crop">Tondi</string>
     <string name="rotate_left">Turni maldekstre</string>
     <string name="portrait_aspect_ratio">Vertikala bildformato</string>
     <string name="set_as_wallpaper_with">Difini kiel ekranfono kun:</string>

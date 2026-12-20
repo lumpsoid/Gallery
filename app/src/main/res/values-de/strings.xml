@@ -87,13 +87,11 @@
     <string name="rotate_right">Nach rechts drehen</string>
     <string name="rotate_one_eighty">Um 180° drehen</string>
     <string name="transform">Umwandeln</string>
-    <string name="crop">Zuschneiden</string>
     <string name="draw">Zeichnen</string>
     <string name="flip">Spiegeln</string>
     <string name="flip_horizontally">Horizontal spiegeln</string>
     <string name="flip_vertically">Vertikal spiegeln</string>
     <string name="free_aspect_ratio">Beliebig</string>
-    <string name="other_aspect_ratio">Anderes</string>
     <string name="set_as_wallpaper">Als Hintergrund festlegen</string>
     <string name="set_as_wallpaper_failed">Hintergrundbild festlegen fehlgeschlagen</string>
     <string name="set_as_wallpaper_with">Als Hintergrund festlegen mit:</string>

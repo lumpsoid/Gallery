@@ -58,13 +58,11 @@
     <string name="rotate_right">Zzi ɣer yeffus</string>
     <string name="rotate_one_eighty">Zzi s 180º</string>
     <string name="transform">Selket</string>
-    <string name="crop">Gzem</string>
     <string name="draw">Suneɣ</string>
     <string name="flip">Tuzzya</string>
     <string name="flip_horizontally">Tuzzya taglawant</string>
     <string name="flip_vertically">Tuzzya s ibeddi</string>
     <string name="free_aspect_ratio">D ilelli</string>
-    <string name="other_aspect_ratio">nniḍen</string>
     <string name="wallpaper">Tugna n ugdil</string>
     <string name="set_as_wallpaper">Sbadu am tugna n ugdil</string>
     <string name="set_as_wallpaper_failed">Asebded am tugna n ugdil ur yeddi ara</string>

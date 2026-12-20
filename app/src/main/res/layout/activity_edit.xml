@@ -55,12 +55,31 @@
             android:layout_height="0dp"
             android:visibility="gone"
             app:cropBackgroundColor="@color/crop_image_view_background"
+            app:cropBorderCornerLength="@dimen/crop_corner_length"
+            app:cropBorderCornerThickness="@dimen/crop_corner_thickness"
             app:cropInitialCropWindowPaddingRatio="0"
+            app:cropTouchRadius="@dimen/crop_touch_radius"
             app:layout_constraintBottom_toTopOf="@id/bottom_actions_barrier"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0" />
+
+        <TextView
+            android:id="@+id/crop_move_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/activity_margin"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:background="@drawable/black_rounded_background"
+            android:paddingHorizontal="@dimen/normal_margin"
+            android:paddingVertical="@dimen/medium_margin"
+            android:text="@string/crop_move_hint"
+            android:textColor="@android:color/white"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/crop_image_view"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <org.fossify.gallery.views.EditorDrawCanvas
             android:id="@+id/editor_draw_canvas"

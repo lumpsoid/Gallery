@@ -95,13 +95,11 @@
     <string name="rotate_right">Обернути праворуч</string>
     <string name="rotate_one_eighty">Обернути на 180º</string>
     <string name="transform">Трансформація</string>
-    <string name="crop">Обрізати</string>
     <string name="draw">Малювати</string>
     <string name="flip">Віддзеркалити</string>
     <string name="flip_horizontally">Віддзеркалити горизонтально</string>
     <string name="flip_vertically">Віддзеркалити вертикально</string>
     <string name="free_aspect_ratio">Вільне</string>
-    <string name="other_aspect_ratio">Інше</string>
     <string name="set_as_wallpaper">Встановити як шпалери</string>
     <string name="set_as_wallpaper_failed">Не вдалося встановити шпалери</string>
     <string name="set_as_wallpaper_with">Встановити шпалери за допомогою:</string>

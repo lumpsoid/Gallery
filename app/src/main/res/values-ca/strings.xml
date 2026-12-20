@@ -93,13 +93,11 @@
     <string name="rotate_right">Gira a la dreta</string>
     <string name="rotate_one_eighty">Gira 180º</string>
     <string name="transform">Transforma</string>
-    <string name="crop">Escapça</string>
     <string name="draw">Dibuixa</string>
     <string name="flip">Inverteix</string>
     <string name="flip_horizontally">Inverteix horitzontalment</string>
     <string name="flip_vertically">Inverteix verticalment</string>
     <string name="free_aspect_ratio">Lliure</string>
-    <string name="other_aspect_ratio">Altres</string>
     <string name="set_as_wallpaper">Estableix com a fons de pantalla</string>
     <string name="set_as_wallpaper_failed">Ha fallat en establir com a fons de pantalla</string>
     <string name="set_as_wallpaper_with">Estableix com a fons de pantalla amb:</string>

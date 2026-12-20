@@ -114,7 +114,6 @@
     <string name="rotate_right">Павярнуць управа</string>
     <string name="rotate_one_eighty">Павярнуць на 180°</string>
     <string name="transform">Трансфармаваць</string>
-    <string name="crop">Абрэзаць</string>
     <string name="draw">Маляваць</string>
     <string name="flip">Адлюстраваць</string>
     <string name="flip_horizontally">Адлюстраваць гарызантальна</string>
@@ -127,7 +126,6 @@
     <string name="free_aspect_ratio">Бясплатна</string>
     <string name="home_and_lock_screen">Галоўны экран і экран блакіроўкі</string>
     <string name="allow_changing_aspect_ratio">Дазволіць змяняць суадносіны бакоў</string>
-    <string name="other_aspect_ratio">Іншае</string>
     <string name="set_as_wallpaper">Усталяваць у якасці шпалер</string>
     <string name="set_as_wallpaper_failed">Збой усталявання ў якасці шпалер</string>
     <string name="interval">Інтэрвал</string>

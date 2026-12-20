@@ -81,13 +81,11 @@
     <string name="rotate_right">右に回転</string>
     <string name="rotate_one_eighty">180度回転</string>
     <string name="transform">変形</string>
-    <string name="crop">切り抜き</string>
     <string name="draw">描画</string>
     <string name="flip">反転</string>
     <string name="flip_horizontally">水平方向に反転</string>
     <string name="flip_vertically">垂直方向に反転</string>
     <string name="free_aspect_ratio">任意</string>
-    <string name="other_aspect_ratio">その他</string>
     <string name="set_as_wallpaper">壁紙に設定</string>
     <string name="set_as_wallpaper_failed">壁紙に設定できませんでした</string>
     <string name="set_as_wallpaper_with">壁紙に設定:</string>

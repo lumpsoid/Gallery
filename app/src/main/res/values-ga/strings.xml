@@ -116,7 +116,6 @@
     <string name="error_saving_file">Níorbh fhéidir an comhad foinseach a fhorscríobh</string>
     <string name="rotate_one_eighty">Rothlaigh faoi 180º</string>
     <string name="transform">Trasfhoirmigh</string>
-    <string name="crop">Bearr</string>
     <string name="draw">Tarraing</string>
     <string name="flip">Smeach</string>
     <string name="set_as_wallpaper">Socraigh mar Chúlbhrat</string>
@@ -126,7 +125,6 @@
     <string name="flip_horizontally">Smeach go cothrománach</string>
     <string name="flip_vertically">Smeach go hingearach</string>
     <string name="free_aspect_ratio">Saor in aisce</string>
-    <string name="other_aspect_ratio">Eile</string>
     <string name="wallpaper_set_successfully">D\' éirigh le socrú cúlbhrat</string>
     <string name="portrait_aspect_ratio">Cóimheas treoíochta portráide</string>
     <string name="wallpaper">Cúlbhrat</string>

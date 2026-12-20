@@ -91,13 +91,11 @@
     <string name="rotate_right">Завъртане надясно</string>
     <string name="rotate_one_eighty">Завъртане на 180º</string>
     <string name="transform">Трансформиране</string>
-    <string name="crop">Изрязване</string>
     <string name="draw">Рисуване</string>
     <string name="flip">Oбръщане</string>
     <string name="flip_horizontally">Хоризонтално обръщане</string>
     <string name="flip_vertically">Вертикално обръщане</string>
     <string name="free_aspect_ratio">Свободно</string>
-    <string name="other_aspect_ratio">Друго</string>
     <string name="set_as_wallpaper">Задаване като тапет</string>
     <string name="set_as_wallpaper_failed">Неуспешно задаване като тапет</string>
     <string name="set_as_wallpaper_with">Задаване като тапет от:</string>

@@ -69,13 +69,11 @@
     <string name="rotate_right">لر داڌن و راست</string>
     <string name="rotate_one_eighty">لر داڌن 180 درجه</string>
     <string name="transform">آلشت هندا</string>
-    <string name="crop">بۊریڌن</string>
     <string name="draw">کشیڌن</string>
     <string name="flip">آینه ای کردن</string>
     <string name="flip_horizontally">آینه ای کردن اوفوقی</string>
     <string name="flip_vertically">آینه ای کردن عمۊدی</string>
     <string name="free_aspect_ratio">آزاڌ</string>
-    <string name="other_aspect_ratio">غیره</string>
     <string name="wallpaper">پس زمینه</string>
     <string name="set_as_wallpaper">سامووݩ و عونوان پس زمینه</string>
     <string name="set_as_wallpaper_failed">سامووݩ و عونوان پس زمینه ٱنجوم نوابی</string>

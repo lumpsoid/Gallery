@@ -95,13 +95,11 @@
     <string name="rotate_right">Повернуть вправо</string>
     <string name="rotate_one_eighty">Перевернуть на 180°</string>
     <string name="transform">Трансформация</string>
-    <string name="crop">Обрезать</string>
     <string name="draw">Рисовать</string>
     <string name="flip">Отразить</string>
     <string name="flip_horizontally">По горизонтали</string>
     <string name="flip_vertically">По вертикали</string>
     <string name="free_aspect_ratio">Свободно</string>
-    <string name="other_aspect_ratio">Другое</string>
     <string name="set_as_wallpaper">Установить в качестве обоев</string>
     <string name="set_as_wallpaper_failed">Не удалось установить</string>
     <string name="set_as_wallpaper_with">Установить в качестве обоев с помощью:</string>

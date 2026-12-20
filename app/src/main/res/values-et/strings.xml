@@ -93,13 +93,11 @@
     <string name="rotate_right">Pööra paremale</string>
     <string name="rotate_one_eighty">Pööra 180º võrra</string>
     <string name="transform">Muuda</string>
-    <string name="crop">Kadreeri</string>
     <string name="draw">Joonista</string>
     <string name="flip">Pööra ümber</string>
     <string name="flip_horizontally">Pööra ümber horisontaalselt</string>
     <string name="flip_vertically">Pööra ümber vertikaalselt</string>
     <string name="free_aspect_ratio">Tasuta</string>
-    <string name="other_aspect_ratio">Muud</string>
     <string name="set_as_wallpaper">Määra taustapildiks</string>
     <string name="set_as_wallpaper_failed">Taustapildiks määramine ei õnnestunud</string>
     <string name="set_as_wallpaper_with">Määra taustapildiks:</string>

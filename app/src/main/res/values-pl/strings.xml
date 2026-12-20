@@ -99,13 +99,11 @@
     <string name="rotate_right">Obróć w prawo</string>
     <string name="rotate_one_eighty">Obróć o 180°</string>
     <string name="transform">Przekształć</string>
-    <string name="crop">Wykadruj</string>
     <string name="draw">Narysuj</string>
     <string name="flip">Odbij</string>
     <string name="flip_horizontally">Odbij w poziomie</string>
     <string name="flip_vertically">Odbij w pionie</string>
     <string name="free_aspect_ratio">Dowolne</string>
-    <string name="other_aspect_ratio">Inne</string>
     <string name="wallpaper">Tapeta</string>
     <string name="set_as_wallpaper">Ustaw jako tapetę</string>
     <string name="set_as_wallpaper_failed">Ustawienie jako tapety nie powiodło się</string>

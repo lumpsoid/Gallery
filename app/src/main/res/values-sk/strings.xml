@@ -93,13 +93,11 @@
     <string name="rotate_right">Otočiť vpravo</string>
     <string name="rotate_one_eighty">Otočiť o 180º</string>
     <string name="transform">Transformovať</string>
-    <string name="crop">Orezať</string>
     <string name="draw">Kresliť</string>
     <string name="flip">Preklopiť</string>
     <string name="flip_horizontally">Preklopiť vodorovne</string>
     <string name="flip_vertically">Preklopiť zvisle</string>
     <string name="free_aspect_ratio">Voľný</string>
-    <string name="other_aspect_ratio">Iný</string>
     <string name="set_as_wallpaper">Nastaviť ako tapetu</string>
     <string name="set_as_wallpaper_failed">Nastavovanie ako tapeta zlyhalo</string>
     <string name="set_as_wallpaper_with">Nastaviť ako tapetu s:</string>

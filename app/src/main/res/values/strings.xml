@@ -111,13 +111,16 @@
     <string name="rotate_right">Rotate right</string>
     <string name="rotate_one_eighty">Rotate by 180º</string>
     <string name="transform">Transform</string>
-    <string name="crop">Crop</string>
     <string name="draw">Draw</string>
     <string name="flip">Flip</string>
     <string name="flip_horizontally">Flip horizontally</string>
     <string name="flip_vertically">Flip vertically</string>
-    <string name="free_aspect_ratio">Free</string>                  <!-- available as an option: 1:1, 4:3, 16:9, free -->
-    <string name="other_aspect_ratio">Other</string>                <!-- available as an option: 1:1, 4:3, 16:9, free, other -->
+    <string name="free_aspect_ratio">Free</string>                  <!-- available as an option: free, 1:1, 4:3, 3:2, 16:9 -->
+    <string name="swap_crop_orientation">Swap portrait and landscape</string>
+    <string name="reset_crop">Reset rotation, flips and crop</string>
+    <string name="crop_was_reset">Rotation, flips and crop reset</string>
+    <string name="crop_move_hint">Drag inside the frame to move it</string>
+    <string name="crop_draft_restored">Your unsaved crop is back</string>
 
     <!-- Set wallpaper -->
     <string name="wallpaper">Wallpaper</string>

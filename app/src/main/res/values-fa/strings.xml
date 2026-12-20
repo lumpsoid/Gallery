@@ -63,7 +63,6 @@
     <string name="rotate_right">چرخاندن به راست</string>
     <string name="rotate_one_eighty">چرخاندن ۱۸۰ درجه</string>
     <string name="transform">تغییر شکل</string>
-    <string name="crop">برش</string>
     <string name="wallpaper_set_successfully">پس‌زمینه با موفقیت تنظیم شد</string>
     <string name="home_and_lock_screen">صفحه‌های اصلی و قفل</string>
     <string name="slideshow">اسلایدشو</string>
@@ -128,7 +127,6 @@
     <string name="file_thumbnail_style">سبک ریزنمای فایل</string>
     <string name="wallpaper">پس‌زمینه</string>
     <string name="free_aspect_ratio">آزاد</string>
-    <string name="other_aspect_ratio">غیره</string>
     <string name="set_as_wallpaper">تنظیم به عنوان پس‌زمینه</string>
     <string name="set_as_wallpaper_failed">تنظیم به عنوان پس‌زمینه انجام نشد</string>
     <string name="set_as_wallpaper_with">تنظیم به عنوان پس‌زمینه با:</string>

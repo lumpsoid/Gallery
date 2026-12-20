@@ -93,13 +93,11 @@
     <string name="rotate_right">Rotera åt höger</string>
     <string name="rotate_one_eighty">Rotera 180º</string>
     <string name="transform">Transformera</string>
-    <string name="crop">Beskär</string>
     <string name="draw">Rita</string>
     <string name="flip">Vänd</string>
     <string name="flip_horizontally">Vänd horisontellt</string>
     <string name="flip_vertically">Vänd vertikalt</string>
     <string name="free_aspect_ratio">Fritt</string>
-    <string name="other_aspect_ratio">Annat</string>
     <string name="set_as_wallpaper">Använd som bakgrund</string>
     <string name="set_as_wallpaper_failed">Det gick inte att ställa in bakgrunden</string>
     <string name="set_as_wallpaper_with">Ställ in som bakgrund med:</string>

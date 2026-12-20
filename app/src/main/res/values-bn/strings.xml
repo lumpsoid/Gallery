@@ -73,7 +73,6 @@
     <string name="flip_horizontally">অবতলভাবে ঘোরান</string>
     <string name="flip_vertically">খাড়াখাড়িভাবে ঘোরান</string>
     <string name="free_aspect_ratio">মুক্ত</string>
-    <string name="other_aspect_ratio">অন্যান্য</string>
     <string name="set_as_wallpaper">ওয়ালপেপার হিশেবে সেট করুন</string>
     <string name="set_as_wallpaper_failed">ওয়ালপেপার সেট করা ব্যর্থ হয়েছে</string>
     <string name="set_as_wallpaper_with">ওয়ালপেপার সেট করুন:</string>

@@ -18,6 +18,11 @@
     <dimen name="bottom_actions_height_bigger">164dp</dimen>
     <dimen name="bottom_editor_color_picker_size">48dp</dimen>
     <dimen name="bottom_filters_thumbnail_size">76dp</dimen>
+    <dimen name="crop_touch_radius">36dp</dimen>
+    <dimen name="crop_corner_length">24dp</dimen>
+    <dimen name="crop_corner_thickness">4dp</dimen>
+    <!-- Room between the crop frame and the screen edge, on top of the back-gesture zone -->
+    <dimen name="crop_edge_clearance">16dp</dimen>
     <dimen name="bottom_filters_height">90dp</dimen>
     <dimen name="bottom_filters_height_with_margin">98dp</dimen>
     <dimen name="bottom_editor_actions_shadow_height">180dp</dimen>

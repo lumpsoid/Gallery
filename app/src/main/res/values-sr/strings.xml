@@ -83,7 +83,6 @@
     <string name="flip_horizontally">Заврти хоризонтално</string>
     <string name="flip_vertically">Заврти вертикално</string>
     <string name="free_aspect_ratio">Слободна пропорција</string>
-    <string name="other_aspect_ratio">Друга пропорција</string>
     <string name="set_as_wallpaper">Подеси као позадину</string>
     <string name="set_as_wallpaper_failed">Подешавање позадине неуспешно</string>
     <string name="set_as_wallpaper_with">Подеси као позадину са:</string>

@@ -64,7 +64,6 @@
     <string name="flip_horizontally">가로 뒤집기</string>
     <string name="flip_vertically">세로 뒤집기</string>
     <string name="free_aspect_ratio">자유</string>
-    <string name="other_aspect_ratio">기타</string>
     <string name="set_as_wallpaper">배경화면으로 설정</string>
     <string name="set_as_wallpaper_failed">배경화면 설정 실패</string>
     <string name="set_as_wallpaper_with">배경화면으로 설정하기:</string>
@@ -160,7 +159,6 @@
     <string name="video_editing_failed">동영상 편집 실패</string>
     <string name="file_edited_successfully">파일 편집 성공</string>
     <string name="draw">그리기</string>
-    <string name="crop">자르기</string>
     <string name="transform">변환</string>
     <string name="allow_changing_aspect_ratio">화면 비율 변경 허용</string>
     <string name="folder_thumbnail_style">폴더 섬네일 스타일</string>

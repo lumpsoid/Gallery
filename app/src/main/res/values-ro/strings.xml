@@ -80,7 +80,6 @@
     <string name="flip_horizontally">Flip orizontal</string>
     <string name="flip_vertically">Flip vertical</string>
     <string name="free_aspect_ratio">Liber</string>
-    <string name="other_aspect_ratio">Altele</string>
     <string name="set_as_wallpaper">Setează ca imagine de fundal</string>
     <string name="set_as_wallpaper_failed">Setarea ca imagine de fundal a eşuat</string>
     <string name="set_as_wallpaper_with">Setează ca imagine de fundal cu:</string>
@@ -234,7 +233,6 @@
     <string name="paths_imported_successfully">Căi importate cu succes</string>
     <string name="search_all_files">Caută toate fișierele nu doar dosarele de pe ecran</string>
     <string name="faq_1_title">Cum pot face ca Galeria Fossify să fie galeria implicită a dispozitivului?</string>
-    <string name="crop">Decupare</string>
     <string name="slide">Glisare</string>
     <string name="hidden_all_files">Trebuie să acorzi aplicației acces la Toate fișierele pentru a vedea fișierele ascunse, altfel nu poate funcționa.</string>
     <string name="excluded_activity_placeholder">Excluderea dosarelor se va face împreună cu sub-dosarele lor ascunse doar în Fossify Gallery, ele vor fi în continuare vizibile în alte aplicații.\n\nDacă dorești să le ascunzi și de alte aplicații, utilizează funcția Ascundere.</string>
