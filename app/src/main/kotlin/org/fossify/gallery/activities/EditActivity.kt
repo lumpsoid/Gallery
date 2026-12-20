@@ -119,6 +119,9 @@ class EditActivity : BaseCropActivity() {
         private const val PRIMARY_ACTION_DRAW = 3
 
         private const val DISABLED_ALPHA = 0.4f
+
+        // Long enough to read the message and reach Undo; the default 2.75 s is not.
+        private const val UNDO_SNACKBAR_DURATION_MS = 8000
     }
 
     private lateinit var saveUri: Uri
@@ -411,7 +414,7 @@ class EditActivity : BaseCropActivity() {
         val draft = CropDraft.take(cropDraftKey() ?: return) ?: return
 
         restoreCropState(draft)
-        Snackbar.make(binding.root, R.string.crop_draft_restored, Snackbar.LENGTH_LONG)
+        Snackbar.make(binding.root, R.string.crop_draft_restored, UNDO_SNACKBAR_DURATION_MS)
             .setAnchorView(binding.bottomAspectRatios.root)
             .setAction(org.fossify.commons.R.string.discard) { resetCrop() }
             .show()
@@ -1012,7 +1015,7 @@ class EditActivity : BaseCropActivity() {
         binding.cropImageView.resetCropRect()
         matchCropFrameOrientationToPhoto()
 
-        Snackbar.make(binding.root, R.string.crop_was_reset, Snackbar.LENGTH_LONG)
+        Snackbar.make(binding.root, R.string.crop_was_reset, UNDO_SNACKBAR_DURATION_MS)
             .setAnchorView(binding.bottomAspectRatios.root)
             .setAction(org.fossify.commons.R.string.undo) { restoreCropState(before) }
             .show()
