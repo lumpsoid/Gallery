@@ -61,6 +61,7 @@ import org.fossify.gallery.databinding.ActivityEditBinding
 import org.fossify.gallery.dialogs.OtherAspectRatioDialog
 import org.fossify.gallery.dialogs.ResizeDialog
 import org.fossify.gallery.dialogs.SaveAsDialog
+import org.fossify.gallery.extensions.backupBeforeOverwrite
 import org.fossify.gallery.extensions.config
 import org.fossify.gallery.extensions.ensureWritablePath
 import org.fossify.gallery.extensions.exifOrientationFor
@@ -79,6 +80,7 @@ import org.fossify.gallery.helpers.ASPECT_RATIO_ONE_ONE
 import org.fossify.gallery.helpers.ASPECT_RATIO_OTHER
 import org.fossify.gallery.helpers.ASPECT_RATIO_SIXTEEN_NINE
 import org.fossify.gallery.helpers.ColorModeHelper
+import org.fossify.gallery.helpers.EditUndo
 import org.fossify.gallery.helpers.FilterThumbnailsManager
 import org.fossify.gallery.helpers.getPermissionToRequest
 import org.fossify.gallery.models.FilterItem
@@ -130,6 +132,9 @@ class EditActivity : BaseCropActivity() {
 
     private var overwriteRequested = false
 
+    // The original's copy in the recycle bin, made right before overwriting it.
+    private var backupPath: String? = null
+
     override val cropImageView: CropImageView
         get() = binding.cropImageView
 
@@ -178,8 +183,8 @@ class EditActivity : BaseCropActivity() {
     private fun setupOptionsMenu() {
         binding.editorToolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
-                R.id.save_as -> startSaveFlow(overwrite = false)
-                R.id.overwrite_original -> startSaveFlow(overwrite = true)
+                R.id.save -> startSaveFlow(overwrite = true)
+                R.id.save_as_copy -> startSaveFlow(overwrite = false)
                 R.id.edit -> editWith()
                 R.id.share -> shareImage()
                 else -> return@setOnMenuItemClickListener false
@@ -232,7 +237,7 @@ class EditActivity : BaseCropActivity() {
                 binding.bottomEditorCropRotateActions.root.layoutParams = params
             }
 
-            binding.editorToolbar.menu.findItem(R.id.overwrite_original).isVisible = false
+            binding.editorToolbar.menu.findItem(R.id.save_as_copy).isVisible = false
         }
 
         loadDefaultImageView()
@@ -421,6 +426,7 @@ class EditActivity : BaseCropActivity() {
         ensureWritablePath(targetPath = path, confirmOverwrite = false) {
             ensureBackgroundThread {
                 try {
+                    backupPath = backupBeforeOverwrite(path)
                     ExifInterface(path).apply {
                         setAttribute(ExifInterface.TAG_ORIENTATION, orientation.toString())
                         saveAttributes()
@@ -922,7 +928,7 @@ class EditActivity : BaseCropActivity() {
                 uri = saveUri,
                 onPath = { path ->
                     ensureWritablePath(targetPath = path, confirmOverwrite = false) {
-                        saveBitmapToPath(bitmap, it, showSavingToast)
+                        saveBitmapToPath(bitmap, it, showSavingToast, backupFirst = true)
                     }
                 },
                 onContentUri = { contentUri ->
@@ -953,9 +959,13 @@ class EditActivity : BaseCropActivity() {
         binding.bottomEditorFilterActions.bottomActionsFilterList.beGone()
     }
 
-    private fun saveBitmapToPath(bitmap: Bitmap, path: String, showSavingToast: Boolean) {
+    private fun saveBitmapToPath(bitmap: Bitmap, path: String, showSavingToast: Boolean, backupFirst: Boolean = false) {
         try {
             ensureBackgroundThread {
+                if (backupFirst) {
+                    backupPath = backupBeforeOverwrite(path)
+                }
+
                 val file = File(path)
                 val fileDirItem = FileDirItem(path, path.getFilenameFromPath())
                 try {
@@ -1053,7 +1063,15 @@ class EditActivity : BaseCropActivity() {
         rescanPaths(paths) {
             fixDateTaken(paths, false)
             setResult(RESULT_OK, intent)
-            toast(org.fossify.commons.R.string.file_saved)
+
+            // Our own viewer confirms the save with an Undo snackbar instead.
+            val backup = backupPath
+            if (backup != null) {
+                EditUndo.record(path, backup)
+            }
+            if (backup == null || referrer?.host != packageName) {
+                toast(org.fossify.commons.R.string.file_saved)
+            }
             finish()
         }
     }

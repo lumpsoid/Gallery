@@ -3,6 +3,7 @@ package org.fossify.gallery.extensions
 import android.app.Activity
 import android.content.ContentProviderOperation
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Bitmap.CompressFormat
@@ -47,7 +48,9 @@ import org.fossify.gallery.dialogs.ResizeWithPathDialog
 import org.fossify.gallery.helpers.DIRECTORY
 import org.fossify.gallery.helpers.RECYCLE_BIN
 import org.fossify.gallery.helpers.TEMP_FOLDER_NAME
+import org.fossify.gallery.helpers.TYPE_IMAGES
 import org.fossify.gallery.models.DateTaken
+import org.fossify.gallery.models.Medium
 import java.io.*
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -1071,4 +1074,53 @@ fun Activity.proposeNewFilePath(uri: Uri): Pair<String, Boolean> {
     }
 
     return Pair(newPath, shouldAppendFilename)
+}
+
+/**
+ * Copies the photo at [path] into the recycle bin before the editor overwrites it,
+ * so the overwrite can be undone, and stays recoverable from the bin afterwards.
+ * A newer backup of the same photo replaces the older one. Returns the backup's path, or null.
+ */
+fun Context.backupBeforeOverwrite(path: String): String? {
+    if (path.startsWith(recycleBinPath)) return null
+    val source = File(path)
+    val backup = File(recycleBinPath, path)
+    return try {
+        source.copyTo(backup, overwrite = true)
+        backup.setLastModified(source.lastModified())
+        val medium = Medium(
+            null, source.name, "$RECYCLE_BIN$path", source.parent.orEmpty(), source.lastModified(),
+            source.lastModified(), source.length(), TYPE_IMAGES, 0, false, System.currentTimeMillis(), 0L
+        )
+        mediaDB.insert(medium)
+        backup.path
+    } catch (_: Exception) {
+        null
+    }
+}
+
+/** Puts the original saved by [backupBeforeOverwrite] back at [path] and removes it from the recycle bin. */
+fun BaseSimpleActivity.restoreBackupOverEdit(path: String, backupPath: String, callback: (success: Boolean) -> Unit) {
+    ensureWritablePath(targetPath = path, confirmOverwrite = false, onCancel = { callback(false) }) {
+        ensureBackgroundThread {
+            val restored = try {
+                val out = getFileOutputStreamSync(path, path.getMimeType())
+                out?.use { output -> File(backupPath).inputStream().use { it.copyTo(output) } }
+                out != null
+            } catch (_: Exception) {
+                false
+            }
+
+            if (!restored) {
+                callback(false)
+                return@ensureBackgroundThread
+            }
+
+            File(backupPath).delete()
+            mediaDB.deleteMediumPath("$RECYCLE_BIN$path")
+            rescanPaths(arrayListOf(path)) {
+                callback(true)
+            }
+        }
+    }
 }

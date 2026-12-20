@@ -39,6 +39,7 @@ import com.bumptech.glide.request.RequestListener
 import com.bumptech.glide.request.RequestOptions
 import com.bumptech.glide.request.target.Target
 import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.snackbar.Snackbar
 import org.fossify.commons.dialogs.PropertiesDialog
 import org.fossify.commons.dialogs.RenameItemDialog
 import org.fossify.commons.extensions.applyColorFilter
@@ -72,6 +73,7 @@ import org.fossify.commons.extensions.isPortrait
 import org.fossify.commons.extensions.isRawFast
 import org.fossify.commons.extensions.isSvg
 import org.fossify.commons.extensions.isVideoFast
+import org.fossify.commons.extensions.isVisible
 import org.fossify.commons.extensions.needsStupidWritePermissions
 import org.fossify.commons.extensions.onGlobalLayout
 import org.fossify.commons.extensions.recycleBinPath
@@ -113,6 +115,7 @@ import org.fossify.gallery.extensions.mediaDB
 import org.fossify.gallery.extensions.movePathsInRecycleBin
 import org.fossify.gallery.extensions.openEditor
 import org.fossify.gallery.extensions.openPath
+import org.fossify.gallery.extensions.restoreBackupOverEdit
 import org.fossify.gallery.extensions.restoreRecycleBinPath
 import org.fossify.gallery.extensions.saveRotatedImageToFile
 import org.fossify.gallery.extensions.setAs
@@ -145,6 +148,7 @@ import org.fossify.gallery.helpers.BOTTOM_ACTION_TOGGLE_FAVORITE
 import org.fossify.gallery.helpers.BOTTOM_ACTION_TOGGLE_VISIBILITY
 import org.fossify.gallery.helpers.ColorModeHelper
 import org.fossify.gallery.helpers.DefaultPageTransformer
+import org.fossify.gallery.helpers.EditUndo
 import org.fossify.gallery.helpers.FadePageTransformer
 import org.fossify.gallery.helpers.GO_TO_NEXT_ITEM
 import org.fossify.gallery.helpers.GO_TO_PREV_ITEM
@@ -187,6 +191,9 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
     companion object {
         private const val REQUEST_VIEW_VIDEO = 1
         private const val SAVED_PATH = "current_path"
+
+        // Long enough to notice and reach the Undo button.
+        private const val EDIT_UNDO_DURATION_MS = 8000
     }
 
     private var mPath = ""
@@ -267,6 +274,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
             mPos = -1
             mPrevHashcode = 0
             refreshViewPager()
+            EditUndo.take(mPath)?.let { offerEditUndo(it) }
         }
     }
 
@@ -404,6 +412,29 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
         binding.mediumViewerToolbar.setNavigationOnClickListener {
             finish()
         }
+    }
+
+    private fun offerEditUndo(edit: EditUndo.Entry) {
+        Snackbar.make(binding.root, org.fossify.commons.R.string.file_saved, EDIT_UNDO_DURATION_MS)
+            .apply {
+                if (binding.bottomActions.root.isVisible()) {
+                    anchorView = binding.bottomActions.root
+                }
+            }
+            .setAction(org.fossify.commons.R.string.undo) {
+                restoreBackupOverEdit(edit.path, edit.backupPath) { success ->
+                    runOnUiThread {
+                        if (success) {
+                            mPos = -1
+                            mPrevHashcode = 0
+                            refreshViewPager()
+                        } else {
+                            toast(org.fossify.commons.R.string.unknown_error_occurred)
+                        }
+                    }
+                }
+            }
+            .show()
     }
 
     private fun openEditorForCurrent() {
