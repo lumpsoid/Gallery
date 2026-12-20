@@ -249,18 +249,9 @@ class EditActivity : BaseCropActivity() {
         loadDefaultImageView()
         setupBottomActions()
 
-        if (config.lastEditorCropAspectRatio == ASPECT_RATIO_OTHER) {
-            if (config.lastEditorCropOtherAspectRatioX == 0f) {
-                config.lastEditorCropOtherAspectRatioX = 1f
-            }
-
-            if (config.lastEditorCropOtherAspectRatioY == 0f) {
-                config.lastEditorCropOtherAspectRatioY = 1f
-            }
-
-            lastOtherAspectRatio = Pair(config.lastEditorCropOtherAspectRatioX, config.lastEditorCropOtherAspectRatioY)
-        }
-        updateAspectRatio(config.lastEditorCropAspectRatio)
+        // Every crop starts free. A ratio remembered from another photo would crop
+        // this one to it, even when the user only meant to rotate.
+        updateAspectRatio(ASPECT_RATIO_FREE)
         binding.cropImageView.guidelines = CropImageView.Guidelines.ON
         binding.bottomAspectRatios.root.beVisible()
     }
@@ -695,8 +686,6 @@ class EditActivity : BaseCropActivity() {
         binding.bottomAspectRatios.bottomAspectRatioOther.setOnClickListener {
             OtherAspectRatioDialog(this, lastOtherAspectRatio) {
                 lastOtherAspectRatio = it
-                config.lastEditorCropOtherAspectRatioX = it.first
-                config.lastEditorCropOtherAspectRatioY = it.second
                 updateAspectRatio(ASPECT_RATIO_OTHER)
             }
         }
@@ -836,7 +825,6 @@ class EditActivity : BaseCropActivity() {
 
     private fun updateAspectRatio(aspectRatio: Int) {
         currAspectRatio = aspectRatio
-        config.lastEditorCropAspectRatio = aspectRatio
         updateAspectRatioButtons()
 
         binding.cropImageView.apply {
