@@ -928,7 +928,16 @@ class EditActivity : BaseCropActivity() {
                 ASPECT_RATIO_THREE_TWO -> 3 to 2
                 ASPECT_RATIO_SIXTEEN_NINE -> 16 to 9
                 else -> {
-                    setFixedAspectRatio(false)
+                    // Unlocking also rebuilds the frame, from the last frame placed but with
+                    // the current zoom, which squeezes it into a sliver once zoomed. Keep the
+                    // user's frame as it is instead.
+                    val before = cropRect
+                    withoutAutoZoom {
+                        setFixedAspectRatio(false)
+                        if (before != null) {
+                            placeCropFrame(before, rotatedDegrees, isFlippedHorizontally, isFlippedVertically)
+                        }
+                    }
                     return
                 }
             }
