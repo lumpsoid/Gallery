@@ -95,6 +95,9 @@ class EditActivity : BaseCropActivity() {
         private const val ASPECT_Y = "aspectY"
         private const val CROP = "crop"
 
+        // Edits overwrite the user's photo, so don't lower its quality more than re-encoding must.
+        private const val JPEG_SAVE_QUALITY = 100
+
         // constants for bottom primary action groups
         private const val PRIMARY_ACTION_NONE = 0
         private const val PRIMARY_ACTION_FILTER = 1
@@ -938,9 +941,9 @@ class EditActivity : BaseCropActivity() {
         out.use {
             if (resizeWidth > 0 && resizeHeight > 0) {
                 val resized = bitmap.scale(resizeWidth, resizeHeight, false)
-                resized.compress(file.absolutePath.getCompressionFormat(), 90, out)
+                resized.compress(file.absolutePath.getCompressionFormat(), JPEG_SAVE_QUALITY, out)
             } else {
-                bitmap.compress(file.absolutePath.getCompressionFormat(), 90, out)
+                bitmap.compress(file.absolutePath.getCompressionFormat(), JPEG_SAVE_QUALITY, out)
             }
         }
 
@@ -974,8 +977,7 @@ class EditActivity : BaseCropActivity() {
                     return@ensureBackgroundThread
                 }
 
-                val quality = if (isCropCommit) 100 else 90
-                bitmap.compress(getCompressionFormatFromUri(uri), quality, out)
+                bitmap.compress(getCompressionFormatFromUri(uri), JPEG_SAVE_QUALITY, out)
                 out.flush()
                 writeExif(oldExif, uri)
 
