@@ -86,7 +86,6 @@ import org.fossify.commons.helpers.FAVORITES
 import org.fossify.commons.helpers.IS_FROM_GALLERY
 import org.fossify.commons.helpers.NOMEDIA
 import org.fossify.commons.helpers.REAL_FILE_PATH
-import org.fossify.commons.helpers.REQUEST_EDIT_IMAGE
 import org.fossify.commons.helpers.REQUEST_SET_AS
 import org.fossify.commons.helpers.SORT_BY_RANDOM
 import org.fossify.commons.helpers.ensureBackgroundThread
@@ -207,6 +206,12 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
 
     private var mIsOrientationLocked = false
 
+    // The editor is started with FLAG_ACTIVITY_NEW_TASK, so Android cancels the result
+    // right away and the editor's real result never arrives. Instead, reload once the
+    // viewer comes back after the editor has covered it (the app chooser alone doesn't stop it).
+    private var mEditorLaunched = false
+    private var mReloadOnResume = false
+
     private var mMediaFiles = ArrayList<Medium>()
     private var mFavoritePaths = ArrayList<String>()
     private var mIgnoredPaths = ArrayList<String>()
@@ -256,11 +261,26 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
 
         val filename = getCurrentMedium()?.name ?: mPath.getFilenameFromPath()
         binding.mediumViewerToolbar.title = filename
+
+        if (mReloadOnResume) {
+            mReloadOnResume = false
+            mPos = -1
+            mPrevHashcode = 0
+            refreshViewPager()
+        }
     }
 
     override fun onPause() {
         super.onPause()
         stopSlideshow()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (mEditorLaunched) {
+            mEditorLaunched = false
+            mReloadOnResume = true
+        }
     }
 
     override fun onDestroy() {
@@ -358,7 +378,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
                 R.id.menu_delete -> checkDeleteConfirmation()
                 R.id.menu_rename -> checkMediaManagementAndRename()
                 R.id.menu_print -> printFile()
-                R.id.menu_edit -> openEditor(getCurrentPath())
+                R.id.menu_edit -> openEditorForCurrent()
                 R.id.menu_properties -> showProperties()
                 R.id.menu_show_on_map -> showFileOnMap(getCurrentPath())
                 R.id.menu_rotate_right -> rotateImage(90)
@@ -386,12 +406,13 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
         }
     }
 
+    private fun openEditorForCurrent() {
+        mEditorLaunched = true
+        openEditor(getCurrentPath())
+    }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
-        if (requestCode == REQUEST_EDIT_IMAGE && resultCode == Activity.RESULT_OK && resultData != null) {
-            mPos = -1
-            mPrevHashcode = 0
-            refreshViewPager()
-        } else if (requestCode == REQUEST_SET_AS && resultCode == Activity.RESULT_OK) {
+        if (requestCode == REQUEST_SET_AS && resultCode == Activity.RESULT_OK) {
             toast(R.string.wallpaper_set_successfully)
         } else if (requestCode == REQUEST_VIEW_VIDEO && resultCode == Activity.RESULT_OK && resultData != null) {
             if (resultData.getBooleanExtra(GO_TO_NEXT_ITEM, false)) {
@@ -954,7 +975,7 @@ class ViewPagerActivity : BaseViewerActivity(), ViewPager.OnPageChangeListener, 
         binding.bottomActions.bottomEdit.beVisibleIf(visibleBottomActions and BOTTOM_ACTION_EDIT != 0 && currentMedium?.isSVG() == false)
         binding.bottomActions.bottomEdit.setOnLongClickListener { toast(R.string.edit); true }
         binding.bottomActions.bottomEdit.setOnClickListener {
-            openEditor(getCurrentPath())
+            openEditorForCurrent()
         }
 
         binding.bottomActions.bottomShare.beVisibleIf(visibleBottomActions and BOTTOM_ACTION_SHARE != 0)
